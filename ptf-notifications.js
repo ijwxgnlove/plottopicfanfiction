@@ -67,7 +67,7 @@ self.addEventListener('fetch',event=>{
  event.respondWith(streamNight(req,start,last,event.clientId).catch(()=>fetch(req)))
 })
 async function streamNight(req,start,last,clientId){
- const stride=4*1024*1024
+ const stride=2*1024*1024
  const group=new AbortController()
  const stop=()=>group.abort()
  if(req.signal.aborted)throw Error('cancelled')
@@ -83,15 +83,23 @@ async function streamNight(req,start,last,clientId){
   }
   return {body:r.body,end:+m[2],size:+m[3]}
  }
+ // Drain future bodies immediately. Merely resolving fetch() only gets headers.
+ async function warm(lo,hi){
+  const item=await part(lo,hi)
+  if(item.size!==total){await item.body.cancel();throw Error('size changed')}
+  const data=await new Response(item.body).arrayBuffer()
+  if(data.byteLength!==hi-lo+1)throw Error('incomplete')
+  return {body:new ReadableStream({start(c){c.enqueue(new Uint8Array(data));c.close()}})}
+ }
  function fill(){
   while(next<=limit&&queue.length<2){
    const hi=Math.min(next+stride-1,limit)
-   queue.push(part(next,hi).catch(()=>null))
+   queue.push(warm(next,hi).catch(()=>null))
    next=hi+1
   }
  }
  try{
-  const first=await part(start,Math.min(last,start+stride-1))
+  const first=await part(start,Math.min(last,start+1024*1024-1))
   total=first.size;limit=Math.min(total-1,last)
   next=first.end+1;end=first.end;reader=first.body.getReader()
   if(total<32000000){cleanup();return fetch(req)}
@@ -103,10 +111,12 @@ async function streamNight(req,start,last,clientId){
      while(cursor<=limit){
       if(!reader){
        end=Math.min(cursor+stride-1,limit)
-       const item=await queue.shift()
+       const pending=queue.shift()
+       fill()
+       const item=await pending
        if(group.signal.aborted)throw Error('cancelled')
        reader=(item||await part(cursor,end)).body.getReader()
-       retries=0;fill()
+       retries=0
       }
       let result
       try{result=await reader.read()}catch{result={done:true}}
