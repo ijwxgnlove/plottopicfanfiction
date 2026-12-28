@@ -86,10 +86,10 @@ async function streamNight(req,start,last,clientId){
  // Drain future bodies immediately. Merely resolving fetch() only gets headers.
  async function warm(lo,hi){
   const item=await part(lo,hi)
-  if(item.size!==total){await item.body.cancel();throw Error('size changed')}
+  if(total&&item.size!==total){await item.body.cancel();throw Error('size changed')}
   const data=await new Response(item.body).arrayBuffer()
   if(data.byteLength!==hi-lo+1)throw Error('incomplete')
-  return {body:new ReadableStream({start(c){c.enqueue(new Uint8Array(data));c.close()}})}
+  return {size:item.size,body:new ReadableStream({start(c){c.enqueue(new Uint8Array(data));c.close()}})}
  }
  function fill(){
   while(next<=limit&&queue.length<2){
@@ -99,9 +99,20 @@ async function streamNight(req,start,last,clientId){
   }
  }
  try{
-  const first=await part(start,Math.min(last,start+1024*1024-1))
+  const firstRequest=part(start,Math.min(last,start+stride-1))
+  // On distant seeks start all three ranges together, including before TTFB.
+  const distant=start>stride && last-start>=3*stride
+  if(distant){next=start+stride;fill()}
+  const first=await firstRequest
   total=first.size;limit=Math.min(total-1,last)
-  next=first.end+1;end=first.end;reader=first.body.getReader()
+  if(!distant)next=first.end+1
+  end=first.end
+  if(distant&&limit-start>=3*stride){
+   // Prime once at the new position. No pause()/play() cycle.
+   const initial=await new Response(first.body).arrayBuffer()
+   if(initial.byteLength!==stride)reader=(await part(start,end)).body.getReader();else
+   reader=new Response(initial).body.getReader()
+  }else reader=first.body.getReader()
   if(total<32000000){cleanup();return fetch(req)}
   fill()
   if(clientId)self.clients.get(clientId).then(client=>client?.postMessage({kind:"night-buffer-active",url:req.url})).catch(()=>{})
@@ -115,7 +126,7 @@ async function streamNight(req,start,last,clientId){
        fill()
        const item=await pending
        if(group.signal.aborted)throw Error('cancelled')
-       reader=(item||await part(cursor,end)).body.getReader()
+       reader=(item&&item.size===total?item:await part(cursor,end)).body.getReader()
        retries=0
       }
       let result
