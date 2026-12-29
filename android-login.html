@@ -25,6 +25,18 @@ function ready(){
      if(!/^[a-f0-9]{64}$/.test(code))return fail()
      msg.textContent='Đã xác minh '+email+'. Nhấn nút bên dưới trong vòng 3 phút để đăng nhập.'
      btn.hidden=true
+     try{
+      let install=localStorage.getItem('ptf.device39')
+      if(!/^[0-9a-f]{64}$/.test(install)){
+       install=Array.from(crypto.getRandomValues(new Uint8Array(32)),b=>b.toString(16).padStart(2,'0')).join('')
+       localStorage.setItem('ptf.device39',install)
+      }
+      const invite=JSON.parse(localStorage.getItem('ptf.invite39')||'null')
+      const ref=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode('invite39/'+challenge))),b=>b.toString(16).padStart(2,'0')).join('')
+      const tag=invite?.until>Date.now()?invite.tag:''
+      const sent=await fetch('https://ptf-ijwxgnlove-visibility.pages.dev/club',{method:'POST',credentials:'omit',redirect:'error',headers:{'Content-Type':'application/json'},signal:AbortSignal.timeout(3500),body:JSON.stringify({uid:'transfer',op:'handoff',ref,install,tag})})
+      if(sent.ok&&tag)localStorage.removeItem('ptf.invite39')
+     }catch{}
      link.href='intent://login/'+code+'#Intent;scheme=ptfmobile;package=vn.ptf.mobile;end'
      link.hidden=false
     }catch{fail()}
@@ -34,3 +46,4 @@ function ready(){
 }
 </script>
 <script src="https://accounts.google.com/gsi/client" async onload="ready()" onerror="msg.textContent='Chưa tải được Google. Hãy tải lại trang.'"></script></html>
+
