@@ -99,20 +99,15 @@ async function streamNight(req,start,last,clientId){
   }
  }
  try{
-  const firstRequest=part(start,Math.min(last,start+stride-1))
-  // On distant seeks start all three ranges together, including before TTFB.
-  const distant=start>stride && last-start>=3*stride
-  if(distant){next=start+stride;fill()}
+  // Stream immediately even after resuming far into a long episode.
+  const initialSize=start===0?524288:stride
+  const firstRequest=part(start,Math.min(last,start+initialSize-1))
+  next=start+initialSize
+  if(start>stride&&last-start>=3*stride)fill()
   const first=await firstRequest
   total=first.size;limit=Math.min(total-1,last)
-  if(!distant)next=first.end+1
   end=first.end
-  if(distant&&limit-start>=3*stride){
-   // Prime once at the new position. No pause()/play() cycle.
-   const initial=await new Response(first.body).arrayBuffer()
-   if(initial.byteLength!==stride)reader=(await part(start,end)).body.getReader();else
-   reader=new Response(initial).body.getReader()
-  }else reader=first.body.getReader()
+  reader=first.body.getReader()
   if(total<32000000){cleanup();return fetch(req)}
   fill()
   if(clientId)self.clients.get(clientId).then(client=>client?.postMessage({kind:"night-buffer-active",url:req.url})).catch(()=>{})
@@ -151,3 +146,4 @@ async function streamNight(req,start,last,clientId){
   return new Response(stream,{status:206,headers:{'Content-Type':'video/mp4','Accept-Ranges':'bytes','Content-Length':String(limit-start+1),'Content-Range':'bytes '+start+'-'+limit+'/'+total,'Cache-Control':'private, no-store'}})
  }catch(e){cleanup();throw e}
 }
+
