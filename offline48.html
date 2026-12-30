@@ -1,0 +1,45 @@
+<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Video ngoại tuyến · PTF</title>
+<style>
+:root{color-scheme:light dark;font:16px system-ui}body{max-width:800px;padding:18px;margin:auto}header,article{display:flex;gap:12px;align-items:center;justify-content:space-between}header{border-bottom:1px solid #9996;padding:10px 0}article{padding:16px 0;border-bottom:1px solid #9995;flex-wrap:wrap}a{color:inherit}button,label{background:CanvasText;color:Canvas;font:inherit;padding:10px 16px;border-radius:24px;cursor:pointer;border:0;display:inline-block}button+button{background:Canvas;color:CanvasText;border:1px solid #8886}h1{font-size:23px}video{width:100%;max-height:63vh;background:black;border-radius:15px}p{font-size:14px;line-height:1.5;opacity:.8}b{flex:1 1 55%;overflow-wrap:anywhere}input{position:absolute;opacity:0;width:1px}small{display:block;font-weight:400}
+</style>
+<header><strong>PLOT TOPIC FANFICTION</strong><a href="/plottopicfanfiction/">Trang chủ</a></header>
+<h1>Video ngoại tuyến</h1>
+<video controls playsinline hidden></video><p id="note" role="status"></p>
+<label>Chọn MP4 trên máy<input type="file" accept="video/mp4,.mp4"></label>
+<section></section>
+<p>Bản lưu chỉ nằm trên thiết bị và trình duyệt này. Xóa dữ liệu ứng dụng hoặc trình duyệt có thể làm mất bản lưu.</p>
+<script>
+const video=document.querySelector('video'),note=document.querySelector('#note'),list=document.querySelector('section')
+let active=''
+function play(file,name,key){
+ if(video.src)URL.revokeObjectURL(video.src)
+ active=key;video.src=URL.createObjectURL(file);video.hidden=false;note.textContent=name
+ video.onloadedmetadata=()=>{const p=Number(localStorage.getItem('ptf.off.at.'+key));if(p>0&&p<video.duration-3)video.currentTime=p}
+ video.ontimeupdate=()=>{if(key&&video.currentTime>0)localStorage.setItem('ptf.off.at.'+key,Math.floor(video.currentTime))}
+ video.onerror=()=>note.textContent='Không giải mã được tệp này. Thử MP4 có hình H.264 và âm thanh AAC.'
+ video.play().catch(()=>{});video.scrollIntoView({block:'nearest'})
+}
+document.querySelector('input').onchange=e=>{const f=e.target.files[0];if(f)play(f,f.name,'')}
+async function show(){
+ list.replaceChildren()
+ for(const k of Object.keys(localStorage).filter(k=>/^ptf48[.][0-9a-f]{64}$/.test(k))){
+  try{
+   const {name,size}=JSON.parse(localStorage.getItem(k)),dir=await navigator.storage.getDirectory()
+   const file=await (await dir.getFileHandle(k+'.mp4')).getFile()
+   if(file.size!==size)continue
+   const row=document.createElement('article'),title=document.createElement('b'),info=document.createElement('small'),open=document.createElement('button'),remove=document.createElement('button')
+   title.textContent=name;info.textContent=(size/1e9).toFixed(2)+' GB';title.append(info)
+   open.textContent='Phát';open.onclick=()=>play(file,name,k)
+   remove.textContent='Xóa';remove.onclick=async()=>{
+    if(!confirm('Xóa bản lưu trên máy của '+name+'?'))return
+    if(active===k){video.pause();URL.revokeObjectURL(video.src);video.removeAttribute('src');video.hidden=true;note.textContent=''}
+    await dir.removeEntry(k+'.mp4');localStorage.removeItem(k);localStorage.removeItem('ptf.off.at.'+k);show()
+   }
+   row.append(title,open,remove);list.append(row)
+  }catch{}
+ }
+ if(!list.children.length)list.textContent='Chưa có video đã lưu.'
+}
+show()
+</script></html>
