@@ -148,8 +148,8 @@ async function streamNight(req,start,last,clientId){
 }
 
 
-const root48='/plottopicfanfiction/', offline48=root48+'offline48.html',cache48='ptf-shell-48'
-const assets48=[offline48,root48+'player-48.js',root48+'phone-25.css',root48+'night-32.css']
+const root48='/plottopicfanfiction/', offline48=root48+'offline48.html',cache48='ptf-shell-49'
+const assets48=[offline48,root48+'player-49.js',root48+'phone-25.css',root48+'night-32.css']
 self.addEventListener('install',e=>e.waitUntil(caches.open(cache48).then(c=>Promise.allSettled(assets48.map(path=>c.add(path))))))
 self.addEventListener('fetch',event=>{
  const r=event.request,u=new URL(r.url)
