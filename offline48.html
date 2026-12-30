@@ -1,45 +1,33 @@
-<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Video ngoại tuyến · PTF</title>
+<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PTF · Trên máy</title>
 <style>
-:root{color-scheme:light dark;font:16px system-ui}body{max-width:800px;padding:18px;margin:auto}header,article{display:flex;gap:12px;align-items:center;justify-content:space-between}header{border-bottom:1px solid #9996;padding:10px 0}article{padding:16px 0;border-bottom:1px solid #9995;flex-wrap:wrap}a{color:inherit}button,label{background:CanvasText;color:Canvas;font:inherit;padding:10px 16px;border-radius:24px;cursor:pointer;border:0;display:inline-block}button+button{background:Canvas;color:CanvasText;border:1px solid #8886}h1{font-size:23px}video{width:100%;max-height:63vh;background:black;border-radius:15px}p{font-size:14px;line-height:1.5;opacity:.8}b{flex:1 1 55%;overflow-wrap:anywhere}input{position:absolute;opacity:0;width:1px}small{display:block;font-weight:400}
+:root{color-scheme:light dark;font:16px system-ui}*{box-sizing:border-box}body{max-width:740px;margin:auto;padding:20px 16px 80px}header,nav,.row{display:flex;align-items:center;gap:10px;justify-content:space-between}header{font-size:13px;letter-spacing:1px;border-bottom:1px solid #8885;padding-bottom:16px}p,small{opacity:.76;line-height:1.5}button{border:1px solid #8886;border-radius:24px;color:inherit;padding:10px 14px;font:600 14px system-ui;background:none}nav button{flex:1}button.active,header button{background:CanvasText;color:Canvas}textarea{width:100%;min-height:50vh;font:18px/1.65 Georgia,serif;border:1px solid #8886;border-radius:16px;padding:16px;background:Canvas;color:Canvas}article{white-space:pre-wrap;overflow-wrap:anywhere;font:19px/1.85 Georgia,serif}.row{padding:10px 0;border-bottom:1px solid #8885}.row button:first-child{border:none;text-align:left;overflow-wrap:anywhere;flex:1}h2{font-size:21px;overflow-wrap:anywhere}
 </style>
-<header><strong>PLOT TOPIC FANFICTION</strong><a href="/plottopicfanfiction/">Trang chủ</a></header>
-<h1>Video ngoại tuyến</h1>
-<video controls playsinline hidden></video><p id="note" role="status"></p>
-<label>Chọn MP4 trên máy<input type="file" accept="video/mp4,.mp4"></label>
-<section></section>
-<p>Bản lưu chỉ nằm trên thiết bị và trình duyệt này. Xóa dữ liệu ứng dụng hoặc trình duyệt có thể làm mất bản lưu.</p>
+<header><b>PLOT TOPIC<br>FANFICTION</b><button id="go">Vào PTF ↗</button></header>
+<p id="status"></p><nav><button id="read" class="active">Đọc truyện</button><button id="write">Viết nháp</button></nav>
+<section id="books"><h2>Chương đã lưu trên máy</h2><div id="list"></div><article id="page"></article></section>
+<section id="notes" hidden><h2>Bản nháp trên máy</h2><p>Chỉ lưu trong ứng dụng hoặc trình duyệt này. Khi có mạng, sao chép sang Không gian viết để đăng.</p><textarea aria-label="Viết nháp" placeholder="Bắt đầu viết…"></textarea><div class="row"><small id="msg"></small><button id="copy">Sao chép</button></div></section>
 <script>
-const video=document.querySelector('video'),note=document.querySelector('#note'),list=document.querySelector('section')
-let active=''
-function play(file,name,key){
- if(video.src)URL.revokeObjectURL(video.src)
- active=key;video.src=URL.createObjectURL(file);video.hidden=false;note.textContent=name
- video.onloadedmetadata=()=>{const p=Number(localStorage.getItem('ptf.off.at.'+key));if(p>0&&p<video.duration-3)video.currentTime=p}
- video.ontimeupdate=()=>{if(key&&video.currentTime>0)localStorage.setItem('ptf.off.at.'+key,Math.floor(video.currentTime))}
- video.onerror=()=>note.textContent='Không giải mã được tệp này. Thử MP4 có hình H.264 và âm thanh AAC.'
- video.play().catch(()=>{});video.scrollIntoView({block:'nearest'})
-}
-document.querySelector('input').onchange=e=>{const f=e.target.files[0];if(f)play(f,f.name,'')}
-async function show(){
- list.replaceChildren()
- for(const k of Object.keys(localStorage).filter(k=>/^ptf48[.][0-9a-f]{64}$/.test(k))){
+const by=id=>document.getElementById(id),draft=document.querySelector('textarea'),key='ptf51.draft',list=by('list'),page=by('page')
+function status51(){by('status').textContent=navigator.onLine?'Có thể kết nối lại. Bấm “Vào PTF” để mở trang chính.':'Đang mất mạng. Bà vẫn có thể đọc chương đã lưu và viết nháp.'}
+status51();addEventListener('online',status51);addEventListener('offline',status51)
+by('go').onclick=()=>location.replace('/plottopicfanfiction/?reconnect=1')
+function tab(read){by('books').hidden=!read;by('notes').hidden=read;by('read').classList.toggle('active',read);by('write').classList.toggle('active',!read)}
+by('read').onclick=()=>{tab(true);show()};by('write').onclick=()=>tab(false)
+draft.value=localStorage.getItem(key)||''
+draft.oninput=()=>{try{localStorage.setItem(key,draft.value);by('msg').textContent='Đã lưu trên máy'}catch{by('msg').textContent='Không lưu được. Hãy sao chép trước khi thoát.'}}
+by('copy').onclick=async()=>{try{await navigator.clipboard.writeText(draft.value);by('msg').textContent='Đã sao chép'}catch{draft.select();by('msg').textContent='Chọn Sao chép trên máy.'}}
+function show(){
+ list.replaceChildren();page.textContent=''
+ for(const k of Object.keys(localStorage).filter(x=>x.startsWith('ptf51.read.'))){
   try{
-   const {name,size}=JSON.parse(localStorage.getItem(k)),dir=await navigator.storage.getDirectory()
-   const file=await (await dir.getFileHandle(k+'.mp4')).getFile()
-   if(file.size!==size)continue
-   const row=document.createElement('article'),title=document.createElement('b'),info=document.createElement('small'),open=document.createElement('button'),remove=document.createElement('button')
-   title.textContent=name;info.textContent=(size/1e9).toFixed(2)+' GB';title.append(info)
-   open.textContent='Phát';open.onclick=()=>play(file,name,k)
-   remove.textContent='Xóa';remove.onclick=async()=>{
-    if(!confirm('Xóa bản lưu trên máy của '+name+'?'))return
-    if(active===k){video.pause();URL.revokeObjectURL(video.src);video.removeAttribute('src');video.hidden=true;note.textContent=''}
-    await dir.removeEntry(k+'.mp4');localStorage.removeItem(k);localStorage.removeItem('ptf.off.at.'+k);show()
-   }
-   row.append(title,open,remove);list.append(row)
+   const item=JSON.parse(localStorage.getItem(k)),row=document.createElement('div'),open=document.createElement('button'),remove=document.createElement('button')
+   row.className='row';open.textContent=item.title;remove.textContent='Gỡ'
+   open.onclick=()=>{page.textContent=item.title+'\n\n'+item.body;page.scrollIntoView()}
+   remove.onclick=()=>{if(confirm('Gỡ bản lưu trên máy?')){localStorage.removeItem(k);show()}}
+   row.append(open,remove);list.append(row)
   }catch{}
  }
- if(!list.children.length)list.textContent='Chưa có video đã lưu.'
+ if(!list.childElementCount)list.textContent='Khi có mạng, chọn “Lưu để đọc khi mất mạng” ở cuối chương công khai miễn phí.'
 }
 show()
 </script></html>

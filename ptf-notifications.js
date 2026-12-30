@@ -148,26 +148,15 @@ async function streamNight(req,start,last,clientId){
 }
 
 
-const root48='/plottopicfanfiction/', offline48=root48+'offline48.html',cache48='ptf-shell-49'
-const assets48=[offline48,root48+'player-49.js',root48+'phone-25.css',root48+'night-32.css']
-self.addEventListener('install',e=>e.waitUntil(caches.open(cache48).then(c=>Promise.allSettled(assets48.map(path=>c.add(path))))))
-self.addEventListener('fetch',event=>{
- const r=event.request,u=new URL(r.url)
- if(r.method!=='GET'||u.origin!==self.location.origin||!u.pathname.startsWith(root48))return
- if(assets48.includes(u.pathname)&&!u.search){
-  event.respondWith(caches.open(cache48).then(async c=>{
-   const hit=await c.match(u.pathname)
-   if(hit)return hit
-   const res=await fetch(r)
-   if(res.ok)await c.put(u.pathname,res.clone()).catch(()=>{})
-   return res
-  }))
- }else if(r.mode==='navigate'&&!u.pathname.includes('login')&&!u.pathname.endsWith('.apk')){
-  event.respondWith((async()=>{
-   const c=await caches.open(cache48)
-   const saved=await c.match(offline48)
-   if(saved&&!self.navigator.onLine)return saved
-   try{return await fetch(r)}catch(err){if(saved)return saved;throw err}
-  })())
- }
+const base51='/plottopicfanfiction/',local51=base51+'trenmay.html',shell51='ptf-shell-51'
+self.addEventListener('install',e=>e.waitUntil(caches.open(shell51).then(c=>c.add(new Request(local51,{cache:'reload'})))))
+self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>/^ptf-shell-(48|49|50)$/.test(k)).map(k=>caches.delete(k))))))
+self.addEventListener('fetch',e=>{
+ const r=e.request,u=new URL(r.url)
+ if(r.mode!=='navigate'||u.origin!==location.origin||!u.pathname.startsWith(base51)||u.pathname.includes('login')||u.pathname.endsWith('.apk'))return
+ e.respondWith((async()=>{
+  const saved=await caches.match(local51)
+  if(saved&&(u.pathname===local51||u.pathname===base51+'offline48.html'||self.navigator.onLine===false&&!u.searchParams.has('reconnect')))return saved
+  try{return await fetch(r)}catch(err){if(saved)return saved;throw err}
+ })())
 })
