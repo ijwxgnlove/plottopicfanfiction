@@ -1,0 +1,35 @@
+/* PTF 82: consistent social share buttons on narrow screens. */
+@media(max-width:767px){
+ html body #root .review-kit .rv-social:has(>a.ptf-social){
+  display:grid!important;grid-template-columns:repeat(3,44px)!important;justify-content:center!important;align-items:center!important;gap:8px!important;max-width:100%!important;
+ }
+ html body #root .review-kit .rv-social>a.ptf-social{
+  display:grid!important;place-items:center!important;align-content:center!important;justify-content:center!important;
+  flex:none!important;box-sizing:border-box!important;width:44px!important;height:44px!important;min-width:44px!important;min-height:44px!important;
+  padding:0!important;margin:0!important;gap:0!important;border:0!important;border-radius:50%!important;
+  background:var(--ink,#111)!important;color:var(--paper,#fff)!important;font-size:0!important;line-height:1!important;overflow:hidden!important;
+ }
+ html.dark body #root .review-kit .rv-social>a.ptf-social{background:#fafafa!important;color:#111!important}
+ html body #root .review-kit .rv-social>a.ptf-social:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+ html body #root .review-kit .rv-social>a.ptf-social::before{
+  content:attr(data-symbol)!important;display:grid!important;place-items:center!important;box-sizing:border-box;
+  width:24px!important;height:24px!important;margin:0!important;padding:0!important;
+  color:inherit!important;background:none!important;line-height:24px!important;font:700 21px/24px Arial,sans-serif!important;
+  text-align:center!important;position:static!important;transform:none!important;
+ }
+ @supports ((mask-image:url("")) or (-webkit-mask-image:url(""))){
+  html body #root .review-kit .rv-social>a.ptf-social::before{
+   content:""!important;background:currentColor!important;
+   mask:var(--ptf-social-mask) center/contain no-repeat!important;
+   -webkit-mask:var(--ptf-social-mask) center/contain no-repeat!important;
+  }
+  html body #root .review-kit .rv-social>a.ptf-social[data-symbol="f"]{--ptf-social-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='white' d='M14 8V6.6c0-1.2.5-1.6 1.6-1.6H18V1.4C17 1.1 16.1 1 15 1c-3.5 0-5 1.9-5 5.2V8H7v4h3v11h4V12h3.5l.5-4z'/%3E%3C/svg%3E")}
+  html body #root .review-kit .rv-social>a.ptf-social[data-symbol="𝕏"]{--ptf-social-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='white' fill-rule='evenodd' d='M2 2h6l5.3 7.5L20 2h2.3l-8 9L22 22h-6l-5.7-8.1L3 22H.7l8.6-9.7L2 2zm4.9 2H5.7l11.4 16h1.2L6.9 4z'/%3E%3C/svg%3E")}
+  html body #root .review-kit .rv-social>a.ptf-social[data-symbol="@"]{--ptf-social-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M20.9 8.4c-.8-4.1-3.9-6.7-8.8-6.7-6.4 0-9.4 4.4-9.4 10.3 0 5.8 3.1 10.3 9.4 10.3 4.5 0 7.5-2.4 7.5-5.8 0-3.9-3.9-5.5-7.2-5.5-2.8 0-4.5 1.4-4.5 3.3 0 1.8 1.5 3 3.7 3 3.5 0 5.2-3.1 5.2-6.8 0-3.3-1.9-5.4-4.7-5.4-1.5 0-2.8.6-3.8 1.6' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+ }
+ html body .tour62 section{width:min(320px,calc(100vw - 24px))!important;max-height:calc(100dvh - 20px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px))!important;overflow-y:auto!important;scrollbar-width:none!important;overscroll-behavior:contain}
+ html body .tour62 section::-webkit-scrollbar{display:none!important}
+ html body .tour62 footer{gap:6px!important;display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))}
+ html body .tour62 footer button{min-width:0!important;padding:10px 4px!important;white-space:nowrap;font-size:12px}
+ html body .intro62 footer button{min-width:0!important;white-space:normal!important}
+}
