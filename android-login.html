@@ -4,7 +4,7 @@
 *{box-sizing:border-box}body{margin:0;display:grid;min-height:100svh;place-items:center;background:#f6f6f6;color:#111;font:16px/1.55 system-ui;padding:16px}main{max-width:390px;width:100%;background:white;border:1px solid #ddd;border-radius:24px;text-align:center;padding:32px 22px}b{display:inline-block;padding:14px;background:black;color:white;border-radius:16px;font-size:21px}h1{font-size:21px}p{overflow-wrap:anywhere;color:#555}button,a{display:block;width:100%;padding:14px 10px;border:0;border-radius:24px;background:#111;color:white;font:600 15px system-ui;text-decoration:none}button:disabled{opacity:.5}[hidden]{display:none}small{display:block;margin-top:18px;color:#666}
 </style>
 <main><b>PTF</b><h1>Plot Topic Fanfiction</h1><p role="status" id="msg">Chọn tài khoản Google để đăng nhập trên ứng dụng Android.</p>
-<button id="sign" disabled>Tiếp tục với Google</button><a id="back" hidden>Quay lại Plot Topic Fanfiction</a><small>Chỉ tiếp tục nếu bạn vừa yêu cầu đăng nhập trong ứng dụng.</small></main>
+<button id="sign" disabled>Tiếp tục với Google</button><a id="back" hidden>Mở lại ứng dụng PTF</a><small>Chỉ tiếp tục nếu bạn vừa yêu cầu đăng nhập trong ứng dụng.</small></main>
 <script>
 const challenge=location.hash.slice(1),btn=document.querySelector('#sign'),link=document.querySelector('#back'),msg=document.querySelector('#msg')
 function ready(){
@@ -12,19 +12,22 @@ function ready(){
  btn.disabled=false
  btn.onclick=()=>{
   const state=crypto.randomUUID()
-  function fail(){btn.disabled=false;msg.textContent='Chưa hoàn tất xác minh. Hãy thử lại.'}
+  function fail(message){btn.disabled=false;msg.textContent=typeof message==='string'?message:'Chưa hoàn tất xác minh. Hãy thử lại.'}
   btn.disabled=true
   try{
-   google.accounts.oauth2.initTokenClient({client_id:'241497747863-v5d37o9nvm3il9p2k0fphds844trtbef.apps.googleusercontent.com',scope:'openid email profile',include_granted_scopes:false,prompt:'select_account',state,error_callback:fail,callback:async result=>{
-    if(result.error||!result.access_token||result.state!==state)return fail()
+   google.accounts.oauth2.initTokenClient({client_id:'241497747863-v5d37o9nvm3il9p2k0fphds844trtbef.apps.googleusercontent.com',scope:'openid email profile',include_granted_scopes:false,prompt:'select_account',state,error_callback:()=>fail('Cửa sổ Google đã đóng. Bấm tiếp tục để thử lại.'),callback:async result=>{
+    if(result.error||!result.access_token||(result.state!=null&&result.state!==state))return fail()
     msg.textContent='Đang xác minh…'
     try{
      const r=await fetch('https://ptf-ijwxgnlove-api.pages.dev/api/ptf-android-login',{method:'POST',credentials:'omit',cache:'no-store',redirect:'error',signal:AbortSignal.timeout(22000),headers:{'Content-Type':'application/json','X-PTF-Access':'1'},body:JSON.stringify({action:'issue',challenge,token:result.access_token})})
-     if(!r.ok)return fail()
+     if(!r.ok){let detail;try{detail=(await r.json()).error}catch{};return fail(detail||(r.status===410?'Phiên đăng nhập đã hết hạn. Quay lại PTF và thử lại.':r.status===409?'Phiên đã xác minh hoặc đã thay đổi. Quay lại PTF.':'Chưa xác minh được Google. Hãy thử lại.'))}
      const {code,email}=await r.json()
      if(!/^[a-f0-9]{64}$/.test(code))return fail()
-     msg.textContent='Đã xác minh '+email+'. Nhấn nút bên dưới trong vòng 3 phút để đăng nhập.'
+     msg.textContent='Đã xác minh '+email+'. PTF sẽ tự nhận kết quả đăng nhập. Nếu app chưa mở lại, bấm nút bên dưới trong vòng 3 phút.'
      btn.hidden=true
+     link.href='intent://login/'+code+'#Intent;scheme=ptfmobile;package=vn.ptf.mobile;end'
+     link.hidden=false
+     setTimeout(()=>{if(document.visibilityState==='visible')location.href='ptfmobile://login/'+code},500)
      try{
       let install=localStorage.getItem('ptf.device39')
       if(!/^[0-9a-f]{64}$/.test(install)){
@@ -37,8 +40,6 @@ function ready(){
       const sent=await fetch('https://ptf-ijwxgnlove-visibility.pages.dev/club',{method:'POST',credentials:'omit',redirect:'error',headers:{'Content-Type':'application/json'},signal:AbortSignal.timeout(3500),body:JSON.stringify({uid:'transfer',op:'handoff',ref,install,tag})})
       if(sent.ok&&tag)localStorage.removeItem('ptf.invite39')
      }catch{}
-     link.href='intent://login/'+code+'#Intent;scheme=ptfmobile;package=vn.ptf.mobile;end'
-     link.hidden=false
     }catch{fail()}
    }}).requestAccessToken()
   }catch{fail()}
@@ -46,4 +47,5 @@ function ready(){
 }
 </script>
 <script src="https://accounts.google.com/gsi/client" async onload="ready()" onerror="msg.textContent='Chưa tải được Google. Hãy tải lại trang.'"></script></html>
+
 
