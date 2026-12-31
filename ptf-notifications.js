@@ -32,7 +32,7 @@ self.addEventListener('push', (event) => {
   const tag = data?.tag;
   if (typeof tag !== 'string' ||
       !/^(ptf-web-push-test|(dm|channel|chapter):[\w-]{1,128}:[\w-]{1,128}|(follow|post):[\w-]{1,128})$/.test(tag)) return;
-  const [kind, id] = tag.split(':');
+  const [kind, id, detail] = tag.split(':');
   const descriptions = {
     'ptf-web-push-test': 'Thông báo thử Web Push từ PTF.',
     dm: 'Bà có tin nhắn riêng mới trên PTF.',
@@ -43,7 +43,7 @@ self.addEventListener('push', (event) => {
   };
   const path = kind === 'dm' || kind === 'channel' ? '/tinnhan?' + kind + '=' + encodeURIComponent(id)
     : kind === 'post' ? '/diendan/' + encodeURIComponent(id)
-    : kind === 'chapter' ? '/fanfic_' + encodeURIComponent(id) + '?id=' + encodeURIComponent(id)
+    : kind === 'chapter' ? '/fanfic_' + encodeURIComponent(id) + '?id=' + encodeURIComponent(id) + (detail?'&chap='+encodeURIComponent(detail):'')
     : '/diendan';
   event.waitUntil(self.registration.showNotification('Plot Topic Fanfiction', {
     tag,
@@ -54,99 +54,105 @@ self.addEventListener('push', (event) => {
   }));
 });
 
-// Stream large MP4 responses in order. Keep only two future requests in flight.
+// Fetch only validated, public Night MP4 ranges. Buffer a bounded segment before
+// emitting it: retries never duplicate/truncate bytes already delivered.
 self.addEventListener('fetch',event=>{
- const req=event.request
- if(req.method!=='GET'||req.destination!=='video'||req.mode!=='cors')return
- const url=new URL(req.url)
- if(url.origin!=='https://ptf-ijwxgnlove-visibility.pages.dev'||!/^\/play48\/[0-9a-f]{64}$/.test(url.pathname))return
- const match=/^bytes=(\d+)-(\d*)$/i.exec(req.headers.get('Range')||'')
- if(!match)return
- const start=Number(match[1]),last=match[2]?Number(match[2]):Infinity
- if(!Number.isSafeInteger(start)||last-start<8388608)return
- event.respondWith(streamNight(req,start,last,event.clientId).catch(()=>fetch(req)))
-})
+ const req=event.request;
+ if(req.method!=='GET'||req.destination!=='video'||req.mode!=='cors')return;
+ const url=new URL(req.url);
+ if(url.origin!=='https://ptf-ijwxgnlove-visibility.pages.dev'||!/^\/play48\/[0-9a-f]{64}$/.test(url.pathname))return;
+ const match=/^bytes=(\d+)-(\d*)$/i.exec(req.headers.get('Range')||'');
+ if(!match)return;
+ const start=Number(match[1]),last=match[2]?Number(match[2]):Infinity;
+ if(!Number.isSafeInteger(start)||!(last===Infinity||Number.isSafeInteger(last))||last-start<8388608)return;
+ event.respondWith(streamNight(req,start,last,event.clientId).catch(err=>{
+  if(req.signal.aborted)throw err;
+  return fetch(req);
+ }));
+});
 async function streamNight(req,start,last,clientId){
- const stride=2*1024*1024
- const group=new AbortController()
- const stop=()=>group.abort()
- if(req.signal.aborted)throw Error('cancelled')
- req.signal.addEventListener('abort',stop,{once:true})
- function cleanup(){req.signal.removeEventListener('abort',stop);stop()}
- let total,limit=last,next=start,reader=null,cursor=start,end=0,retries=0
- const queue=[]
+ const stride=1024*1024,initial=start===0?512*1024:stride;
+ const group=new AbortController();
+ const stop=()=>group.abort();
+ if(req.signal.aborted)throw Error('cancelled');
+ req.signal.addEventListener('abort',stop,{once:true});
+ const cleanup=()=>{req.signal.removeEventListener('abort',stop);stop()};
+ let total=0,limit=last,next=start;
+ const queue=[];
  async function part(lo,hi){
-  const r=await fetch(req.url,{mode:'cors',credentials:'omit',redirect:'error',cache:'no-store',signal:group.signal,headers:{Range:'bytes='+lo+'-'+hi}})
-  const m=/^bytes (\d+)-(\d+)\/(\d+)$/.exec(r.headers.get('Content-Range')||'')
-  if(!r.body||r.status!==206||!m||+m[1]!==lo||+m[2]!==Math.min(hi,+m[3]-1)||total&&+m[3]!==total||!/^video\/mp4/i.test(r.headers.get('Content-Type')||'')){
-   r.body?.cancel().catch(()=>{});throw Error('Invalid MP4 range')
+  const local=new AbortController();
+  const abort=()=>local.abort();
+  if(group.signal.aborted)throw Error('cancelled');
+  group.signal.addEventListener('abort',abort,{once:true});
+  const timer=setTimeout(abort,18000);
+  let reader;
+  try{
+   const response=await fetch(req.url,{mode:'cors',credentials:'omit',redirect:'error',cache:'no-store',signal:local.signal,headers:{Range:'bytes='+lo+'-'+hi}});
+   const range=/^bytes (\d+)-(\d+)\/(\d+)$/.exec(response.headers.get('Content-Range')||'');
+   if(!response.body||response.status!==206||!range||+range[1]!==lo||!Number.isSafeInteger(+range[3])||+range[3]<=lo||+range[2]!==Math.min(hi,+range[3]-1)||total&&+range[3]!==total||!/^video\/mp4(?:;|$)/i.test(response.headers.get('Content-Type')||'')){
+    response.body?.cancel().catch(()=>{});throw Error('Invalid MP4 range');
+   }
+   const length=+range[2]-lo+1,data=new Uint8Array(length);
+   let offset=0;
+   reader=response.body.getReader();
+   for(;;){
+    const result=await reader.read();
+    if(result.done)break;
+    if(offset+result.value.byteLength>length)throw Error('oversize MP4 range');
+    data.set(result.value,offset);offset+=result.value.byteLength;
+   }
+   if(offset!==length)throw Error('incomplete MP4 range');
+   return {data,total:+range[3],end:+range[2]};
+  }finally{
+   clearTimeout(timer);group.signal.removeEventListener('abort',abort);
+   if(reader)reader.cancel().catch(()=>{});
+   local.abort();
   }
-  return {body:r.body,end:+m[2],size:+m[3]}
  }
- // Drain future bodies immediately. Merely resolving fetch() only gets headers.
- async function warm(lo,hi){
-  const item=await part(lo,hi)
-  if(total&&item.size!==total){await item.body.cancel();throw Error('size changed')}
-  const data=await new Response(item.body).arrayBuffer()
-  if(data.byteLength!==hi-lo+1)throw Error('incomplete')
-  return {size:item.size,body:new ReadableStream({start(c){c.enqueue(new Uint8Array(data));c.close()}})}
+ async function retry(lo,hi,attempts=3){
+  for(let attempt=0;;attempt++){
+   if(group.signal.aborted)throw Error('cancelled');
+   try{return await part(lo,hi)}catch(err){
+    if(group.signal.aborted||attempt+1>=attempts)throw err;
+    await new Promise(resolve=>setTimeout(resolve,400*2**attempt));
+   }
+  }
  }
  function fill(){
-  while(next<=limit&&queue.length<2){
-   const hi=Math.min(next+stride-1,limit)
-   queue.push(warm(next,hi).catch(()=>null))
-   next=hi+1
+  while(next<=limit&&queue.length<2&&!group.signal.aborted){
+   const lo=next,hi=Math.min(lo+stride-1,limit);
+   queue.push({lo,hi,promise:retry(lo,hi).catch(()=>null)});
+   next=hi+1;
   }
  }
  try{
-  // Stream immediately even after resuming far into a long episode.
-  const initialSize=start===0?524288:stride
-  const firstRequest=part(start,Math.min(last,start+initialSize-1))
-  next=start+initialSize
-  if(start>stride&&last-start>=3*stride)fill()
-  const first=await firstRequest
-  total=first.size;limit=Math.min(total-1,last)
-  end=first.end
-  reader=first.body.getReader()
+  const first=await retry(start,Math.min(last,start+initial-1));
+  total=first.total;limit=Math.min(last,total-1);next=first.end+1;
   if(total<32000000){cleanup();return fetch(req)}
-  fill()
-  if(clientId)self.clients.get(clientId).then(client=>client?.postMessage({kind:"night-buffer-active",url:req.url})).catch(()=>{})
+  let cursor=first.end+1,pendingFirst=first;
+  fill();
+  if(clientId)self.clients.get(clientId).then(client=>client?.postMessage({kind:'night-buffer-active',url:req.url})).catch(()=>{});
   const stream=new ReadableStream({
    async pull(controller){
     try{
-     while(cursor<=limit){
-      if(!reader){
-       end=Math.min(cursor+stride-1,limit)
-       const pending=queue.shift()
-       fill()
-       const item=await pending
-       if(group.signal.aborted)throw Error('cancelled')
-       reader=(item&&item.size===total?item:await part(cursor,end)).body.getReader()
-       retries=0
-      }
-      let result
-      try{result=await reader.read()}catch{result={done:true}}
-      if(group.signal.aborted)throw Error('cancelled')
-      if(result.done){
-       if(++retries>2)throw Error('short read')
-       reader=(await part(cursor,end)).body.getReader()
-       continue
-      }
-      if(cursor+result.value.length>end+1)throw Error('overflow')
-      cursor+=result.value.length
-      controller.enqueue(result.value)
-      if(cursor>end)reader=null
-      if(cursor>limit){controller.close();cleanup()}
-      return
-     }
-    }catch(e){cleanup();controller.error(e)}
+     if(pendingFirst){controller.enqueue(pendingFirst.data);pendingFirst=null;if(cursor>limit){controller.close();cleanup()}return}
+     if(cursor>limit){controller.close();cleanup();return}
+     const job=queue.shift();
+     if(!job||job.lo!==cursor)throw Error('out of order');
+     // The consumed job and at most two future segments are bounded to 1 MiB each.
+     fill();
+     let item=await job.promise;
+     if(!item)item=await retry(job.lo,job.hi,2);
+     if(group.signal.aborted||item.total!==total||item.end!==job.hi||item.data.length!==job.hi-job.lo+1)throw Error('invalid buffered range');
+     controller.enqueue(item.data);cursor=item.end+1;
+     if(cursor>limit){controller.close();cleanup()}
+    }catch(err){cleanup();controller.error(err)}
    },
    cancel:cleanup
-  })
-  return new Response(stream,{status:206,headers:{'Content-Type':'video/mp4','Accept-Ranges':'bytes','Content-Length':String(limit-start+1),'Content-Range':'bytes '+start+'-'+limit+'/'+total,'Cache-Control':'private, no-store'}})
- }catch(e){cleanup();throw e}
+  });
+  return new Response(stream,{status:206,headers:{'Content-Type':'video/mp4','Accept-Ranges':'bytes','Content-Length':String(limit-start+1),'Content-Range':'bytes '+start+'-'+limit+'/'+total,'Cache-Control':'private, no-store'}});
+ }catch(err){cleanup();throw err}
 }
-
 
 const base51='/plottopicfanfiction/',local51=base51+'trenmay.html',shell51='ptf-shell-51'
 self.addEventListener('install',e=>e.waitUntil(caches.open(shell51).then(c=>c.add(new Request(local51,{cache:'reload'})))))
@@ -160,3 +166,4 @@ self.addEventListener('fetch',e=>{
   try{return await fetch(r)}catch(err){if(saved)return saved;throw err}
  })())
 })
+
