@@ -1,0 +1,59 @@
+/* Only the two new features; existing reader / account / theme styling is unchanged. */
+html body dialog.ptf-video-warning77 {
+  position: fixed; inset: 0; margin: auto; width: min(calc(100% - 32px), 460px);
+  max-height: calc(100dvh - 32px); overflow: auto; box-sizing: border-box;
+  padding: 24px; background: #fff !important; color: #151515 !important;
+  border: 1px solid #d4d4d4; border-radius: 18px !important;
+  box-shadow: 0 16px 48px #0003; text-align: center; z-index: 9999;
+}
+.ptf-video-warning77::backdrop { background: #0009; }
+.ptf-video-warning77 h2 { font-size: 19px; font-weight: 700; margin: 0 0 12px; }
+.ptf-video-warning77 p { font-size: 14px; line-height: 1.65; color: #525252; margin: 0; overflow-wrap: anywhere; }
+.ptf-video-actions77 { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 20px; }
+html body .ptf-video-warning77 .ptf-video-actions77 :is(button,a) {
+  display: inline-flex !important; align-items: center; justify-content: center;
+  flex: 1 1 92px; min-width: 0; min-height: 44px; padding: 8px 10px !important;
+  border: 1px solid #d4d4d4 !important; border-radius: 999px !important;
+  text-decoration: none; font-size: 13px; font-weight: 600;
+  color: #151515 !important; background: white !important;
+}
+html body .ptf-video-warning77 .ptf-video-actions77 .ptf-video-consent77 {
+  background: #111 !important; color: #fff !important; border-color: #111 !important;
+}
+.ptf-video-warning77 .ptf-video-actions77 button:disabled { opacity: .45; cursor: not-allowed; }
+.ptf-video-warning77 :is(button,a):focus-visible { outline: 2px solid #777; outline-offset: 2px; }
+.ptf-video-no-link77 { display: block; margin-top: 10px; color: #737373; font-size: 11px; }
+.ptf-readme-text77 { overflow-wrap: anywhere; }
+.ptf-readme-expand77 { display: none !important; }
+@media (max-width: 767px) {
+  .ptf-readme-preview77[data-collapsed="true"] .ptf-readme-frame77 { max-height: 168px; overflow: hidden; }
+  html body .ptf-readme-preview77 .ptf-readme-expand77 {
+    display: block !important; margin: 10px auto 0; padding: 8px 16px;
+    border: 1px solid #8887; border-radius: 999px !important; font-weight: 600; min-height: 36px;
+  }
+  html body dialog.ptf-video-warning77 { padding: 20px; }
+}
+@media (max-width: 350px) {
+  html body .ptf-video-warning77 .ptf-video-actions77 :is(button,a) { flex: 1 1 100%; }
+}
+
+/* Mobile: align only the concrete, single-icon controls marked in player-79.
+   Do not change navigation tabs, reaction counts, thumbnails or icon+text buttons. */
+@media (max-width: 767px) {
+  html body button.ptf-icon-center78 {
+    display: inline-grid !important;
+    place-items: center !important;
+    align-content: center !important;
+    justify-content: center !important;
+    line-height: 1 !important;
+  }
+  html body button.ptf-icon-center78 > svg:only-child {
+    display: block;
+    flex: none;
+    margin: 0 !important;
+    align-self: center;
+    justify-self: center;
+  }
+  html body button.vote-add { display: inline-grid !important; place-items: center; line-height: 1; }
+  html body button.vote-add::before { line-height: 1; }
+}
