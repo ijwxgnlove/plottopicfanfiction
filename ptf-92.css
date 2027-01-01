@@ -200,3 +200,12 @@ html body dialog.gate66.purchase90:not(.batch90)[open] .offer86 p{font-size:13px
 html body dialog.gate66.purchase90:not(.batch90)[open] h2{padding-right:35px!important}
 html body dialog.gate66.purchase90:not(.batch90)[open] .offerPrice86{font-size:19px!important}
 html body dialog.gate66.purchase90:not(.batch90)[open] .full86{margin-top:5px!important}
+/* Daily milestones and universally square close control */
+.daily95{display:grid;gap:10px}
+.daily-head95,.daily-row95{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.daily-row95{border-top:1px solid #8884;padding:10px 0}
+.daily-row95>div{flex:1;min-width:0;display:grid;gap:5px}
+.daily-row95 h3{font-size:14px;font-weight:700}
+.daily-row95 p{font-size:12px;margin:0}
+.daily-row95 button{min-width:80px;flex-shrink:0}
+html body dialog[open] :is(button.close86,button.prime-close95,button.policy-close86){box-sizing:border-box!important;width:30px!important;min-width:30px!important;max-width:30px!important;height:30px!important;min-height:30px!important;max-height:30px!important;border-radius:6px!important;padding:0!important;margin:0!important;display:grid!important;place-items:center!important;line-height:1!important;position:absolute!important;right:12px!important;top:12px!important}
