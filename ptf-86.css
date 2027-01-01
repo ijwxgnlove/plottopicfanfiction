@@ -1,0 +1,22 @@
+/* Preserve the existing black/white PTF visual system. */
+.chapter-buy84 button{background:transparent;color:inherit;border-radius:999px!important;font-weight:700!important}
+.chapter-buy84 button:first-child{background:#111;color:#fff;border-color:#111}
+html.dark .chapter-buy84 button:first-child{background:#fff;color:#111;border-color:#fff}
+html body dialog.purchase86{width:min(440px,94vw);padding:24px!important;position:fixed;text-align:center;scrollbar-width:none;overflow-y:auto;max-height:90dvh}
+.purchase86::-webkit-scrollbar,.purchase86 .items66::-webkit-scrollbar{display:none}
+.purchase86 .items66{max-height:35dvh;overflow:auto;scrollbar-width:thin;text-align:left}
+.purchase86 .line66{display:flex;align-items:center;gap:8px;padding:9px 0;border-bottom:1px solid #8883}
+.purchase86 .line66 span{flex:1;min-width:0;overflow-wrap:anywhere}
+.purchase86 .line66 b{font-size:12px;white-space:nowrap}
+.purchase86 h2{font-size:21px;font-weight:800;margin:10px 0}
+.purchase86 .work86{font-weight:600;overflow-wrap:anywhere}
+.purchase86 .close86{position:absolute;right:15px;top:12px;width:32px;height:32px;display:grid;place-items:center;border:0;border-radius:50%;font-size:22px}
+.purchase86 .offer86,.purchase86 .success86{border:1px solid #8884;border-radius:16px;padding:15px;margin:14px 0;background:#8881;text-align:left}
+.offer86 strong{display:block}.offer86 del{opacity:.65;font-size:13px}.offer86 .offerPrice86{font-size:22px;margin-top:4px}
+.purchase86 .due66{text-align:left;margin:12px 0}.purchase86 .due66 p{display:flex;justify-content:space-between;gap:10px}.purchase86 .full86{display:block;width:100%;margin-top:9px;border-radius:999px!important;padding:12px}
+.purchase86 .foot66 button{border-radius:999px!important}
+.warning-preview86{padding:8px 10px;border-radius:10px;background:#8881;margin-top:8px;font-size:12px}
+dialog[open]:not(.install-panel):not(.cat-win):not([aria-label="Xem liên kết"]):not([aria-label="Xem tệp đính kèm"])::before,
+[role="dialog"][aria-modal="true"]:not(:has(img[src*="ptf-192"]))::before{content:"";display:block;width:50px;height:50px;flex-shrink:0;margin:6px auto 12px;background:center/contain no-repeat url('/plottopicfanfiction/ptf-192.png?v=54');mix-blend-mode:multiply}
+html.dark dialog[open]::before,html.dark [role="dialog"][aria-modal="true"]::before{filter:invert(1);mix-blend-mode:screen}
+@media(max-width:600px){dialog[open],.purchase86{scrollbar-width:none}dialog[open]::-webkit-scrollbar{display:none}.chapter-head84{gap:6px}.chapter-buy84{gap:5px}.chapter-buy84 button{padding:7px 10px!important}.purchase86 .line66 b{font-size:11px}}
