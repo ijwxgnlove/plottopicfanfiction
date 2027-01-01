@@ -1,0 +1,35 @@
+.ptf-policy89{width:min(680px,calc(100% - 28px));max-height:calc(100dvh - 32px);overflow:auto;box-sizing:border-box;border-radius:20px!important;scrollbar-width:thin;padding:24px!important}
+.ptf-policy89 h2{margin:12px 0 16px}
+.ptf-policy89 h3{font-size:1rem;font-weight:650;margin:18px 0 7px}
+.ptf-policy89 p{line-height:1.65;overflow-wrap:anywhere}
+.ptf-policy89 details{border-bottom:1px solid color-mix(in srgb,currentColor 16%,transparent);padding:13px 0}
+.ptf-policy89 details summary{cursor:pointer;font-weight:600;line-height:1.45}
+.ptf-policy89 details p{margin:8px 0 2px}
+.support-form89{margin:22px 0 4px;padding:18px;border:1px solid color-mix(in srgb,currentColor 18%,transparent);border-radius:16px}
+.support-form89 h3{margin:0 0 8px;font-size:1.15rem}
+.support-form89 form{display:grid;gap:12px;margin-top:16px}
+.support-form89 label{display:grid;gap:5px;font-size:.9rem;font-weight:600;min-width:0}
+.support-form89 input,.support-form89 select,.support-form89 textarea{width:100%;box-sizing:border-box;padding:10px 12px;min-height:42px;color:inherit;background:transparent;border:1px solid color-mix(in srgb,currentColor 30%,transparent);border-radius:9px;font:inherit;font-weight:400}
+.support-form89 select option{color:CanvasText;background:Canvas}
+.support-form89 textarea{resize:vertical}
+.support-form89 .support-hint89,.support-meta89{font-size:.8rem;opacity:.75}
+.support-form89 .support-trap89{position:absolute!important;width:1px;height:1px;opacity:0;pointer-events:none;overflow:hidden}
+.support-primary89,.support-inbox89 button[aria-pressed=true]{background:#111!important;color:white!important;border:1px solid #111!important}
+.dark .support-primary89,.dark .support-inbox89 button[aria-pressed=true]{background:#f8f8f8!important;color:#111!important;border-color:#f8f8f8!important}
+.support-form89 .support-primary89{width:100%;padding:12px;border-radius:999px;font-weight:650;margin:0}
+.support-status89:empty{display:none}
+.support-status89{font-size:.88rem;line-height:1.5;overflow-wrap:anywhere}
+.support-status89.sent{border:1px solid currentColor;border-radius:10px;padding:12px}
+.support-inbox89{border:1px solid color-mix(in srgb,currentColor 18%,transparent);border-radius:14px;padding:16px;display:grid;gap:14px}
+.support-inbox89 header,.support-tickethead89{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.support-inbox89 h2{font-weight:650;font-size:1.2rem}
+.support-inbox89 p{overflow-wrap:anywhere}
+.support-inbox89 header p{font-size:.9rem;opacity:.75}
+.support-inbox89 button,.support-actions89 a{border:1px solid color-mix(in srgb,currentColor 30%,transparent);padding:8px 12px;border-radius:999px;cursor:pointer;font-size:.85rem;text-decoration:none;color:inherit}
+.support-inbox89 button:disabled{opacity:.5;cursor:wait}
+.support-filter89,.support-actions89{display:flex;flex-wrap:wrap;gap:8px}
+.support-ticket89{border:1px solid color-mix(in srgb,currentColor 18%,transparent);border-radius:12px;padding:14px;display:grid;gap:8px}
+.support-tickethead89 span{font-size:.8rem}.support-overdue89{color:#d14343;font-weight:650}
+.support-message89{white-space:pre-wrap;padding:10px 0;border-block:1px solid color-mix(in srgb,currentColor 12%,transparent)}
+.support-count89{font-size:.9rem;font-weight:600}
+@media(max-width:600px){.ptf-policy89{padding:18px!important;scrollbar-width:none}.ptf-policy89::-webkit-scrollbar{display:none}.support-form89{padding:13px}.support-form89 input,.support-form89 select,.support-form89 textarea{font-size:16px}.support-inbox89{padding:11px}}
