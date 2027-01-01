@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="vi" data-ptf-player-src="/plottopicfanfiction/player-92.js">
+  <head><script>try{let u=new URL(location.href);if(!u.searchParams.has("id")){u.searchParams.set("id","fanfic_k18uTUSnlSKY");history.replaceState(history.state,"",u)}}catch{}</script><script>
+try{if(localStorage.getItem("ptf-theme")==="dark")document.documentElement.classList.add("dark");const f=localStorage.getItem("ptf.festival");if(f==="blue"||f==="tet")document.documentElement.dataset.festival=f}catch{}
+document.documentElement.classList.add("ptf-intro-loading");
+try{const u=new URL(location.href),route=u.searchParams.get("ptf-route");if(/^\/andemcungaudio\/[a-z0-9-]{1,130}\/tap-\d{1,6}$/.test(route||"")){u.pathname="/plottopicfanfiction"+route;u.searchParams.delete("ptf-route");history.replaceState(history.state,"",u)}}catch{}
+if(/PTFMobile\//.test(navigator.userAgent)){const stub=code=>{if(/^[a-f0-9]{64}$/.test(code))window.ptfPendingLogin83=code};window.ptfReturn=stub;window.ptfLoginStub83=stub}
+
+if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("/plottopicfanfiction/ptf-notifications.js",{scope:"/plottopicfanfiction/"}).catch(()=>{});
+</script><style>html.ptf-intro-loading{background:var(--intro-bg,#fff);color:var(--intro-ink,#131313)}
+html{--intro-bg:#fff;--intro-ink:#131313;--intro-accent:#131313;--intro-track:#e6e6e6}
+html.dark{--intro-bg:#0a0a0a;--intro-ink:#f6f6f6;--intro-accent:#fff;--intro-track:#383838}
+html[data-festival=blue]{--intro-bg:#e6f8fa;--intro-ink:#163db5;--intro-accent:#163db5;--intro-track:#b4d8e9}
+html.dark[data-festival=blue]{--intro-bg:#091631;--intro-ink:#c9f4f9;--intro-accent:#85ced1;--intro-track:#263d62}
+html[data-festival=tet]{--intro-bg:#fff1f0;--intro-ink:#bd102c;--intro-accent:#bd102c;--intro-track:#f5c6ca}
+html.dark[data-festival=tet]{--intro-bg:#260d15;--intro-ink:#ffe0e1;--intro-accent:#ffa3a7;--intro-track:#5c2935}
+#ptf-intro{display:none}
+html.ptf-intro-loading #root{visibility:hidden}
+html.ptf-intro-loading #ptf-intro{position:fixed;inset:0;z-index:2147483000;display:grid;place-items:center;background:var(--intro-bg);color:var(--intro-ink);font-family:"Plus Jakarta Sans",system-ui,sans-serif;padding:24px;box-sizing:border-box}
+#ptf-intro .splash-inner{width:min(100%,400px);text-align:center;position:relative}
+#ptf-intro .splash-logo{width:clamp(96px,25vw,140px);height:auto;aspect-ratio:1;margin:0 auto 15px;display:block;mix-blend-mode:multiply;animation:splash-pop .55s cubic-bezier(.22,.9,.28,1.32) both}
+html.dark:not([data-festival=blue]):not([data-festival=tet]) #ptf-intro .splash-logo{filter:invert(1);mix-blend-mode:screen}
+html.dark:is([data-festival=blue],[data-festival=tet]) #ptf-intro .splash-logo{mix-blend-mode:normal;border-radius:24px}
+#ptf-intro h1{font-size:clamp(17px,5vw,25px);font-weight:800;letter-spacing:.035em;line-height:1.4;margin:0;display:flex;flex-wrap:wrap;justify-content:center;gap:0 .28em}
+#ptf-intro .splash-word{white-space:nowrap}
+#ptf-intro .splash-letter{display:inline-block;animation:splash-letter .42s cubic-bezier(.2,.85,.35,1.2) both;animation-delay:calc(.28s + var(--i)*.026s)}
+#ptf-intro .splash-progress{margin:39px auto 0;width:min(86%,300px);opacity:0;transition:opacity .16s}
+#ptf-intro .splash-progress.started{opacity:1}
+#ptf-intro .splash-track{height:7px;background:var(--intro-track);border-radius:999px;position:relative;margin-inline:15px}
+#ptf-intro .splash-fill{position:absolute;inset:0 auto 0 0;width:var(--p,1%);border-radius:999px;background:var(--intro-accent)}
+#ptf-intro .splash-cat{position:absolute;left:var(--p,1%);bottom:8px;width:30px;height:22px;transform:translateX(-50%);color:var(--intro-accent)}
+#ptf-intro .splash-cat.running{animation:splash-gait .19s ease-in-out infinite alternate}
+#ptf-intro .cat-body{position:absolute;width:19px;height:12px;bottom:5px;left:4px;background:currentColor;border-radius:60% 45% 45% 50%}
+#ptf-intro .cat-head{position:absolute;width:12px;height:11px;bottom:10px;right:0;background:currentColor;border-radius:48%}
+#ptf-intro .cat-head:before,#ptf-intro .cat-head:after{content:"";position:absolute;top:-4px;border-left:3px solid transparent;border-right:3px solid transparent;border-bottom:6px solid currentColor}
+#ptf-intro .cat-head:before{left:-1px}#ptf-intro .cat-head:after{right:-1px}
+#ptf-intro .cat-tail{position:absolute;bottom:11px;left:-1px;width:9px;height:12px;border:3px solid currentColor;border-right:0;border-bottom:0;border-radius:10px 0 0 0;transform:rotate(-32deg)}
+#ptf-intro .cat-leg{position:absolute;width:8px;height:3px;background:currentColor;bottom:3px;left:7px;border-radius:3px;transform-origin:2px center}
+#ptf-intro .cat-leg.front{left:17px}
+#ptf-intro .running .cat-leg{animation:splash-legs .19s ease-in-out infinite alternate}
+#ptf-intro .running .cat-leg.front{animation-direction:alternate-reverse}
+#ptf-intro .splash-percent{font-size:12px;font-variant-numeric:tabular-nums;font-weight:700;display:block;margin-top:10px}
+#ptf-intro .splash-status{font-size:13px;min-height:20px;margin-top:10px}
+#ptf-intro .splash-retry{color:inherit;font-size:13px;line-height:2}
+#ptf-intro .splash-retry button,#ptf-intro .splash-retry a{color:inherit;border:1px solid currentColor;border-radius:24px;padding:7px 12px;margin:4px;background:transparent;text-decoration:none;cursor:pointer}
+@keyframes splash-pop{0%{opacity:0;transform:translateY(25px) scale(.28)}75%{opacity:1;transform:translateY(-5px) scale(1.08)}100%{transform:translateY(0) scale(1)}}
+@keyframes splash-letter{0%{opacity:0;transform:translateY(16px) scale(.65)}70%{opacity:1;transform:translateY(-3px) scale(1.08)}100%{opacity:1;transform:none}}
+@keyframes splash-gait{to{translate:0 -3px}}@keyframes splash-legs{from{rotate:-25deg}to{rotate:40deg}}
+@media(prefers-reduced-motion:reduce){#ptf-intro .splash-logo,#ptf-intro .splash-letter,#ptf-intro .splash-cat,#ptf-intro .cat-leg{animation:none!important}#ptf-intro .splash-progress{transition:none}}
+</style><style>@layer ptf62;</style>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content" />
+    <meta name="robots" content="index,follow,max-image-preview:large"><link rel="canonical" href="https://ijwxgnlove.github.io/plottopicfanfiction/fanfic_twoshotyumin/?id=fanfic_k18uTUSnlSKY">
+    <meta property="og:url" content="https://ijwxgnlove.github.io/plottopicfanfiction/fanfic_twoshotyumin/?id=fanfic_k18uTUSnlSKY">
+    <title>Twoshot ♱ ׁ ׅ Yumin ! ﹒ /ᐠ &gt; ˕ &lt;マ ₊˚⊹♡ | Plot Topic Fanfiction</title>
+    <link rel="icon" type="image/png" href="/plottopicfanfiction/ptf-192.png" />
+    <meta name="description" content="Fanfic “Twoshot ♱ ׁ ׅ Yumin ! ﹒ /ᐠ &gt; ˕ &lt;マ ₊˚⊹♡” của @sweet. Đọc giới thiệu, danh sách chương và thông tin tác phẩm trên Plot Topic Fanfiction.">
+    <meta property="og:title" content="Twoshot ♱ ׁ ׅ Yumin ! ﹒ /ᐠ &gt; ˕ &lt;マ ₊˚⊹♡ | Plot Topic Fanfiction">
+    <meta property="og:description" content="Fanfic “Twoshot ♱ ׁ ׅ Yumin ! ﹒ /ᐠ &gt; ˕ &lt;マ ₊˚⊹♡” của @sweet. Đọc giới thiệu, danh sách chương và thông tin tác phẩm trên Plot Topic Fanfiction.">
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://ptf-ijwxgnlove-visibility.pages.dev"><link rel="modulepreload" href="/plottopicfanfiction/player-92.js?ui=9"><link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet" media="print" onload="this.media='all'"  />
+  <link rel="manifest" href="/plottopicfanfiction/ptf.webmanifest?v=54" />
+    <link rel="apple-touch-icon" href="/plottopicfanfiction/ptf-192.png" />
+    <meta name="apple-mobile-web-app-title" content="PTF" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="theme-color" content="#ffffff" />
+    
+    <link rel="stylesheet" crossorigin href="/plottopicfanfiction/phone-25.css">
+  <link rel="preconnect" href="https://ptf-ijwxgnlove-api.pages.dev"><link rel="stylesheet" href="/plottopicfanfiction/night-32.css"><style>.night-page .night-details>h2,
+.night-page .night-details>h2+div.flex {
+  margin-bottom: 6px !important;
+}
+.night-page .night-details>h2+div.flex,
+.night-page .night-details>h2+div.flex+* {
+  margin-top: 0 !important;
+}
+</style><style>.gift-panel .invite-terms>*{margin:0!important;line-height:1.3!important}</style><style>.cat-page .gift-panel,.cat-page .invite-terms{
+ grid-template-columns:minmax(0,1fr);min-width:0;max-width:100%;overflow-wrap:anywhere
+}
+.cat-page .gift-panel :is(form,input,progress,div,section,aside,span,strong,button){
+ min-width:0;max-width:100%;box-sizing:border-box
+}
+.cat-page .gift-panel table{table-layout:fixed;width:100%}
+.cat-page .gift-panel :is(td,th){white-space:normal;overflow-wrap:anywhere}
+@media(max-width:700px){
+ .cat-page .cat-task{display:grid;grid-template-columns:minmax(0,1fr) max-content;gap:10px;align-items:center}
+ .cat-page .cat-task>.gift-panel{grid-column:1/-1}
+ .cat-page .cat-task .cat-prize{width:auto;min-width:0;padding:6px 0 6px 8px}
+ .cat-page .cat-task .cat-pill{padding:7px 9px;min-width:0;font-size:12px}
+ .cat-page .cat-task .cat-track{gap:5px;white-space:nowrap;font-variant-numeric:tabular-nums}
+ .cat-page .cat-task .cat-track>div{min-width:0}
+ .cat-page .cat-task h3{overflow-wrap:anywhere}
+ .cat-page .gift-panel{padding:14px}
+ .cat-page .gift-panel input{width:100%;flex-basis:100%}
+ .cat-page .gift-panel :is(td,th){padding:8px 3px!important}
+}
+@media(max-width:340px){
+ .cat-page .cat-task{grid-template-columns:minmax(0,1fr)}
+ .cat-page .cat-task .cat-prize{justify-self:end;border:0!important;padding:0}
+}
+</style><link rel="stylesheet" href="/plottopicfanfiction/ptf-continuation-80.css"><link rel="preconnect" href="https://ptf-night-links.anngnuye.workers.dev"><link rel="stylesheet" href="/plottopicfanfiction/ptf-tour-82.css"><link rel="stylesheet" href="/plottopicfanfiction/ptf-86.css"><link rel="stylesheet" href="/plottopicfanfiction/ptf-87.css"><link rel="stylesheet" href="/plottopicfanfiction/ptf-88.css"><link rel="stylesheet" href="/plottopicfanfiction/ptf-89.css"><link rel="stylesheet" href="/plottopicfanfiction/ptf-90.css"><link rel="stylesheet" href="/plottopicfanfiction/ptf-91.css"><script type="application/ld+json">{"@context":"https://schema.org","@type":"CreativeWork","name":"Twoshot ♱ ׁ ׅ Yumin ! ﹒ /ᐠ \u003e ˕ \u003cマ ₊˚⊹♡","description":"Fanfic “Twoshot ♱ ׁ ׅ Yumin ! ﹒ /ᐠ \u003e ˕ \u003cマ ₊˚⊹♡” của @sweet. Đọc giới thiệu, danh sách chương và thông tin tác phẩm trên Plot Topic Fanfiction.","url":"https://ijwxgnlove.github.io/plottopicfanfiction/fanfic_twoshotyumin/?id=fanfic_k18uTUSnlSKY","inLanguage":"vi","genre":"Fanfic","isPartOf":{"@type":"WebSite","name":"Plot Topic Fanfiction","url":"https://ijwxgnlove.github.io/plottopicfanfiction/"},"author":{"@type":"Person","name":"@sweet"},"contentRating":"Teen"}</script><noscript><style>html.ptf-intro-loading #root{visibility:visible!important}html.ptf-intro-loading #ptf-intro{display:none!important}</style></noscript><link rel="stylesheet" href="/plottopicfanfiction/ptf-92.css?ui=9"><meta property="og:site_name" content="Plot Topic Fanfiction"></head>
+  <body class="bg-white text-neutral-950 dark:bg-[#0a0a0a] dark:text-neutral-100 antialiased selection:bg-neutral-900 selection:text-white dark:selection:bg-white dark:selection:text-neutral-950">
+    <div id="ptf-intro"><div class="splash-inner"><img class="splash-logo" src="/plottopicfanfiction/ptf-192.png" alt="" fetchpriority="high"><h1 aria-label="Plot Topic Fanfiction"><span aria-hidden="true" style="display:contents"><span class="splash-word"><span class="splash-letter" style="--i:0">P</span><span class="splash-letter" style="--i:1">L</span><span class="splash-letter" style="--i:2">O</span><span class="splash-letter" style="--i:3">T</span></span><span class="splash-word"><span class="splash-letter" style="--i:4">T</span><span class="splash-letter" style="--i:5">O</span><span class="splash-letter" style="--i:6">P</span><span class="splash-letter" style="--i:7">I</span><span class="splash-letter" style="--i:8">C</span></span><span class="splash-word"><span class="splash-letter" style="--i:9">F</span><span class="splash-letter" style="--i:10">A</span><span class="splash-letter" style="--i:11">N</span><span class="splash-letter" style="--i:12">F</span><span class="splash-letter" style="--i:13">I</span><span class="splash-letter" style="--i:14">C</span><span class="splash-letter" style="--i:15">T</span><span class="splash-letter" style="--i:16">I</span><span class="splash-letter" style="--i:17">O</span><span class="splash-letter" style="--i:18">N</span></span></span></h1>
+<div class="splash-progress"><div class="splash-track" role="progressbar" aria-label="Khởi động PTF" aria-valuemin="1" aria-valuemax="100" aria-valuenow="1"><span class="splash-fill"></span><span class="splash-cat" aria-hidden="true"></span></div><span class="splash-percent" aria-hidden="true">1%</span></div>
+<p class="splash-status" role="status"></p><div class="splash-retry" hidden><button type="button">Thử lại</button><a href="/plottopicfanfiction/trenmay.html">Đọc và viết trên máy</a></div></div></div>
+<div id="ptf-entry87" hidden role="dialog" aria-modal="true" aria-labelledby="ptf-warning-title87"><div class="entry-card87"><img src="/plottopicfanfiction/ptf-192.png" alt=""><h2 id="ptf-warning-title87">Cảnh báo</h2><p id="entry-warning87">Các fanfic ở đây hoàn toàn hư cấu, được viết với mục đích giải trí và phục vụ trí tưởng tượng của tác giả, không thể hiện tam quan của tác giả hay người đọc. Các tình tiết, thiết lập nhân vật, mối quan hệ và sự kiện trong truyện không phản ánh đời thật của bất kỳ cá nhân nào được lấy cảm hứng. Truyện có yếu tố OOC, và một số chủ đề dành cho độc giả trưởng thành, một vài tác phẩm không phù hợp cho trẻ vị thành niên và học sinh đang thi cử. ୨ৎ</p><div class="entry-actions87"><button id="entry-no87" type="button">Không đồng ý</button><button id="entry-yes87" type="button" class="accept87">Đồng ý</button></div></div></div><div id="root"><main id="ptf-before-app" style="max-width:760px;margin:10vh auto;padding:20px;font:16px system-ui;line-height:1.65"><h1>Twoshot ♱ ׁ ׅ Yumin ! ﹒ /ᐠ &gt; ˕ &lt;マ ₊˚⊹♡</h1><p>Fanfic · @sweet · Teen</p><p>Fanfic “Twoshot ♱ ׁ ׅ Yumin ! ﹒ /ᐠ &gt; ˕ &lt;マ ₊˚⊹♡” của @sweet. Đọc giới thiệu, danh sách chương và thông tin tác phẩm trên Plot Topic Fanfiction.</p><p>Fanfic hư cấu. Vui lòng đọc cảnh báo và phân loại độ tuổi trước khi đọc hoặc xem.</p><nav aria-label="Plot Topic Fanfiction"><a href="https://ijwxgnlove.github.io/plottopicfanfiction/">Trang chủ</a> · <a href="https://ijwxgnlove.github.io/plottopicfanfiction/diendan/">Bản tin</a> · <a href="https://ijwxgnlove.github.io/plottopicfanfiction/khampha/">Khám phá Fanfic &amp; Plot</a> · <a href="https://ijwxgnlove.github.io/plottopicfanfiction/andemcungaudio/">Ăn đêm cùng Audio</a></nav><p><a href="https://ijwxgnlove.github.io/plottopicfanfiction/tacpham/">Tất cả tác phẩm công khai</a></p></main></div>
+<script>
+(()=>{
+ const root=document.getElementById("root"),intro=document.getElementById("ptf-intro");
+ if(!root||!intro)return;
+ const doc=document.documentElement,logo=intro.querySelector(".splash-logo"),theme=doc.dataset.festival;
+ if(theme==="blue"||theme==="tet")logo.src="/plottopicfanfiction/cat-"+theme+".png";
+ const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+ const progress=intro.querySelector(".splash-progress"),track=intro.querySelector(".splash-track"),percent=intro.querySelector(".splash-percent"),cat=intro.querySelector(".splash-cat"),status=intro.querySelector(".splash-status"),retry=intro.querySelector(".splash-retry");
+ let started=false,appStarted=false,checkingEntry=false,finished=false,frame=0,watchdog=0,observer,entryModule,entryKey;
+ const show=value=>{
+  const n=Math.max(1,Math.min(100,Math.round(value)));
+  track.style.setProperty("--p",n+"%");track.setAttribute("aria-valuenow",String(n));percent.textContent=n+"%";
+ };
+ function finish(){
+  if(finished)return;finished=true;clearTimeout(watchdog);observer?.disconnect();
+  doc.classList.remove("ptf-intro-loading");intro.remove();
+  if(entryModule){setInterval(async()=>{
+    if(checkingEntry||document.hidden)return;
+    const next=entryModule.entryKey87(localStorage,doc.dataset.ptfPlayerSrc,navigator.userAgent);
+    if(next===entryKey)return;entryKey=next;
+    if(entryModule.entryAccepted87(localStorage,next))return;
+    checkingEntry=true;const panel=document.getElementById("ptf-entry87");root.inert=true;panel.hidden=false;
+    const agreed=await askEntry88(panel);
+    if(!agreed){exitEntry88();return}
+    entryModule.rememberEntry87(localStorage,next);panel.hidden=true;root.inert=false;checkingEntry=false;
+  },1200)}
+  try { const u=new URL(location.href);if(/^\d+-\d+$/.test(u.searchParams.get("ptf-refresh")||"")){u.searchParams.delete("ptf-refresh");history.replaceState(history.state,"",u)} }catch{}
+ }
+ function failed(){
+  if(finished)return;status.textContent="Chưa kết nối được PTF. Bà thử lại nha.";retry.hidden=false;
+ }
+ function askEntry88(panel){
+   const yes=document.getElementById("entry-yes87"),no=document.getElementById("entry-no87");
+   return new Promise(resolve=>{
+    const complete=value=>{panel.onkeydown=null;yes.onclick=no.onclick=null;resolve(value)};
+    yes.onclick=()=>complete(true);no.onclick=()=>complete(false);panel.tabIndex=-1;panel.focus({preventScroll:true});
+    panel.onkeydown=event=>{if(event.key==="Tab"){event.preventDefault();(document.activeElement===yes?no:yes).focus()}};
+   })
+ }
+ function exitEntry88(){if(!navigator.userAgent.includes("PTFMobile/"))try{window.close()}catch{};location.replace("/plottopicfanfiction/ptf-exit.html")}
+ async function loadApp(){
+  if(appStarted||checkingEntry)return;checkingEntry=true;cancelAnimationFrame(frame);show(100);cat.classList.remove("running");
+  const panel=document.getElementById("ptf-entry87");let accepted=false,remember;
+  try{const entry=entryModule=await import("/plottopicfanfiction/ptf-entry88.js");const key=entryKey=entry.entryKey87(localStorage,doc.dataset.ptfPlayerSrc,navigator.userAgent);accepted=entry.entryAccepted87(localStorage,key);remember=()=>entry.rememberEntry87(localStorage,key)}catch{}
+  if(!accepted){
+   intro.setAttribute("aria-hidden","true");panel.hidden=false;
+   const agree=await askEntry88(panel);
+   if(!agree){exitEntry88();return}
+   remember?.();panel.hidden=true;intro.removeAttribute("aria-hidden");
+  }
+  appStarted=true;checkingEntry=false;
+  status.textContent="Đang mở giao diện…";
+  const check=()=>{if(!root.querySelector("#ptf-before-app")&&root.childElementCount)finish()};
+  observer=new MutationObserver(check);observer.observe(root,{childList:true,subtree:true});
+  watchdog=setTimeout(failed,15000);
+  import(doc.dataset.ptfPlayerSrc+"?ui=9").then(()=>{
+   if(window.ptfPendingLogin83&&window.ptfReturn!==window.ptfLoginStub83&&typeof window.ptfReturn==="function"){const code=window.ptfPendingLogin83;delete window.ptfPendingLogin83;window.ptfReturn(code)}
+   delete window.ptfLoginStub83;check()
+  }).catch(failed);
+ }
+ function run(){
+  if(started)return;started=true;progress.classList.add("started");cat.classList.add("running");
+  const now=performance.now();show(1);
+  function tick(time){if(appStarted||checkingEntry)return;show(1+99*Math.min(1,(time-now)/4000));if(time-now>=4000)loadApp();else frame=requestAnimationFrame(tick)}
+  frame=requestAnimationFrame(tick);setTimeout(loadApp,4000);
+ }
+ intro.querySelector("button").onclick=()=>location.reload();
+ setTimeout(run,reduce?0:1220);
+})();
+
+</script>
+  <noscript><p style="text-align:center">Bật JavaScript để đọc hoặc xem tác phẩm trong PTF.</p></noscript></body>
+</html>
+
+
