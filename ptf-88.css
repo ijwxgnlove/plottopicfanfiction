@@ -1,0 +1,22 @@
+.night-page .night-details>.night-video-notice81+div.flex{margin-top:8px!important;margin-bottom:0!important}
+.night-page .night-details>.ep-info{margin-top:4px!important}
+.special-admin88{max-width:920px;border:1px solid color-mix(in srgb,currentColor 18%,transparent);padding:18px;border-radius:16px;background:Canvas;color:CanvasText;min-width:0}
+.special-admin88 h2{font-size:20px;font-weight:750}.special-admin88 h3{font-size:16px;margin:22px 0 10px;font-weight:700}
+.special-head88{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.special-form88{display:grid;gap:14px;margin-top:18px}.special-field88{display:grid;gap:5px;min-width:0;font-size:13px}
+.special-field88 input,.special-form88 fieldset{border:1px solid color-mix(in srgb,currentColor 25%,transparent);border-radius:10px;padding:10px;background:Canvas;color:CanvasText;min-width:0;width:100%;box-sizing:border-box}
+.special-form88 fieldset{display:grid;gap:9px}
+.special-admin88 button,.special-confirm88 button{border:1px solid currentColor;border-radius:999px;padding:9px 16px;font-size:13px;cursor:pointer}
+.special-primary88{background:#111;color:#fff;border-color:#111!important;font-weight:700}
+html.dark .special-primary88{background:#fff;color:#111;border-color:#fff!important}
+.special-grid88{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(160px,100%),1fr));gap:10px}
+.special-check88{display:flex;gap:8px;align-items:center;font-size:13px}
+.special-event88{border:1px solid color-mix(in srgb,currentColor 19%,transparent);padding:13px;margin-top:10px;border-radius:12px;display:grid;gap:7px;font-size:13px}
+.special-message88{margin-top:12px;font-size:13px}
+.special-confirm88{padding:24px;border:1px solid color-mix(in srgb,currentColor 20%,transparent);border-radius:24px;width:min(440px,calc(100% - 24px));background:Canvas;color:CanvasText;margin:auto;text-align:center}
+.special-confirm88::backdrop{background:#0007;backdrop-filter:blur(4px)}
+.special-confirm88 img{display:block;margin:0 auto 10px}.special-confirm88 h2{font-size:19px;font-weight:750}.special-confirm88 p{margin:10px 0;font-size:14px}
+.special-offer88{padding:9px;border:1px solid #8885;border-radius:10px;font-size:13px}
+#ptf-entry87 .entry-card87{border-radius:24px!important}
+#ptf-entry87 .entry-actions87 button{border-radius:999px!important}
+#ptf-entry87:focus{outline:none}
