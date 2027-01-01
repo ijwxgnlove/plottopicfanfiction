@@ -13,7 +13,7 @@ import java.util.regex.*;
 final class VideoRange extends InputStream {
  static final String PREFIX="https://ijwxgnlove.github.io/plottopicfanfiction/android-video/";
  static final String UPSTREAM="https://ptf-ijwxgnlove-visibility.pages.dev/play48/";
- static final int FIRST=256*1024, BLOCK=2*1024*1024;
+ static final int FIRST=256*1024, BLOCK=1024*1024;
  private static final Pattern RANGE=Pattern.compile("^bytes=(\\d*)-(\\d*)$");
  private static final Pattern HEADER=Pattern.compile("^bytes (\\d+)-(\\d+)/(\\d+)$");
  private final URL target;
@@ -23,6 +23,8 @@ final class VideoRange extends InputStream {
  private byte[] chunk;
  private int position;
  private boolean first=true;
+ private volatile java.util.concurrent.FutureTask<Part> queued;
+ private long queuedOffset=-1;
  VideoRange(URL url,long start,long last){target=url;offset=start;end=last;}
  static final class Part {
   final byte[] bytes;final long total;
@@ -76,8 +78,12 @@ final class VideoRange extends InputStream {
  private void next()throws IOException{
   if(closed||offset>end)throw new IOException("Closed or out of range");
   int block=first?FIRST:BLOCK;first=false;
-  Part part=retry(offset,Math.min(end,offset+block-1));
-  total=part.total;end=Math.min(end,total-1);chunk=part.bytes;position=0;
+  Part part;java.util.concurrent.FutureTask<Part> task=queued;
+  if(task!=null&&queuedOffset==offset){try{part=task.get();}catch(Exception e){if(closed)throw new IOException("Closed",e);part=retry(offset,Math.min(end,offset+block-1));}}
+  else part=retry(offset,Math.min(end,offset+block-1));
+  queued=null;queuedOffset=-1;total=part.total;end=Math.min(end,total-1);chunk=part.bytes;position=0;
+  long nextOffset=offset+chunk.length;
+  if(nextOffset<=end&&!closed){final long last=Math.min(end,nextOffset+BLOCK-1);queuedOffset=nextOffset;java.util.concurrent.FutureTask<Part> work=new java.util.concurrent.FutureTask<>(()->retry(nextOffset,last));queued=work;Thread prefetch=new Thread(work,"ptf-video-prefetch");prefetch.setDaemon(true);prefetch.start();}
  }
  @Override public int read()throws IOException{
   byte[] b=new byte[1];int n=read(b,0,1);return n<0?-1:b[0]&255;
@@ -92,7 +98,7 @@ final class VideoRange extends InputStream {
   System.arraycopy(chunk,position,b,start,count);position+=count;offset+=count;
   return count;
  }
- @Override public void close(){closed=true;HttpURLConnection h=currentConnection;if(h!=null)h.disconnect();}
+ @Override public void close(){closed=true;java.util.concurrent.FutureTask<Part> task=queued;if(task!=null)task.cancel(true);HttpURLConnection h=currentConnection;if(h!=null)h.disconnect();}
  static WebResourceResponse open(WebResourceRequest req){
   String path=req.getUrl().toString();
   if(req.isForMainFrame()||!"GET".equals(req.getMethod())||!path.startsWith(PREFIX))return null;

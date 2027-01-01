@@ -86,12 +86,12 @@ public class MainActivity extends Activity {
   settings.setJavaScriptEnabled(true);
   settings.setDomStorageEnabled(true);
   settings.setMediaPlaybackRequiresUserGesture(false);
-  settings.setUserAgentString(settings.getUserAgentString()+" PTFMobile/2.21 PTFNext");
+  settings.setUserAgentString(settings.getUserAgentString()+" PTFMobile/2.22 PTFNext");
   settings.setAllowFileAccess(false);
   settings.setAllowContentAccess(false);
   settings.setMixedContentMode(WebSettings.MIXED_CONTENT_NEVER_ALLOW);
   web.setWebViewClient(new WebViewClient(){
-   @Override public WebResourceResponse shouldInterceptRequest(WebView view,WebResourceRequest req){if(req.getUrl().toString().equals(HOME+"trenmay.html"))try{return new WebResourceResponse("text/html","UTF-8",getAssets().open("trenmay.html"));}catch(java.io.IOException e){}return null;}
+   @Override public WebResourceResponse shouldInterceptRequest(WebView view,WebResourceRequest req){if(req.getUrl().toString().equals(HOME+"trenmay.html"))try{return new WebResourceResponse("text/html","UTF-8",getAssets().open("trenmay.html"));}catch(java.io.IOException e){}return VideoRange.open(req);}
    @Override public void onPageStarted(WebView view,String url,android.graphics.Bitmap icon){
     loaded=false;
     if(retry!=null)retry.setVisibility(View.GONE);
@@ -206,7 +206,7 @@ public class MainActivity extends Activity {
  private boolean validMedia(String id,String url){
   if(id==null||url==null||!id.matches("[0-9a-f]{64}"))return false;
   String prefix="https://ptf-ijwxgnlove-visibility.pages.dev/media/"+id+"/";
-  return url.equals("https://ptf-ijwxgnlove-api.pages.dev/ptf-media/work/"+id)||url.equals(VideoRange.UPSTREAM+id)||(url.startsWith(prefix)&&url.substring(prefix.length()).matches("[a-f0-9]{64}"));
+  return url.equals("https://ptf-ijwxgnlove-api.pages.dev/ptf-media/work/"+id)||url.equals(VideoRange.UPSTREAM+id)||url.equals(VideoRange.PREFIX+id)||(url.startsWith(prefix)&&url.substring(prefix.length()).matches("[a-f0-9]{64}"));
  }
  private void startMedia(String op){
   if(!validMedia(source,mediaUrl))return;
@@ -237,8 +237,8 @@ public class MainActivity extends Activity {
  }
  @Override protected void onStop(){visibleForMedia=false;super.onStop();}
  private void maybePromptNotifications(){
-  if(isFinishing()||getPreferences(0).getString("notified-version","").equals("2.21"))return;
-  getPreferences(0).edit().putString("notified-version","2.21").apply();
+  if(isFinishing()||getPreferences(0).getString("notified-version","").equals("2.22"))return;
+  getPreferences(0).edit().putString("notified-version","2.22").apply();
   web.postDelayed(()->{
    if(isFinishing()||!visibleForMedia)return;
    new AlertDialog.Builder(this).setTitle("Bật thông báo?").setIcon(getApplicationInfo().icon)

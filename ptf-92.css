@@ -121,3 +121,20 @@ html body dialog.ptf-policy89 > .ptf-policy-content93 {
  padding:0 2px 5px;
 }
 @media(max-width:600px){html body dialog.ptf-policy89{width:calc(100% - 24px)!important;padding:18px!important}}
+
+/* Phone: wider, shorter, independently scrolling notification list. */
+@media(max-width:767px){
+ html body .notification-box .bell-panel{
+  position:fixed!important;inset-inline:6px!important;top:calc(env(safe-area-inset-top,0px) + 54px)!important;
+  bottom:auto!important;width:auto!important;min-width:0!important;max-width:none!important;
+  max-height:min(54dvh,410px)!important;height:auto!important;margin:0!important;
+  transform:none!important;display:flex!important;flex-direction:column!important;
+  overflow:hidden!important;box-sizing:border-box!important;padding:10px!important;border-radius:14px!important;
+ }
+ html body .notification-box .bell-panel > :not(.bell-list){flex-shrink:0}
+ html body .notification-box .bell-panel .bell-list{
+  flex:1 1 auto!important;min-height:0!important;max-height:none!important;overflow-y:auto!important;
+  overscroll-behavior:contain;
+ }
+ html body .notification-box .bell-panel .bell-list > button{padding:8px 10px!important}
+}

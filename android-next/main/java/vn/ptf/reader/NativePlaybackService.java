@@ -16,7 +16,8 @@ public final class NativePlaybackService extends Service {
  NativeVideoActivity.RangeSource source;
  SurfaceHolder surface;
  int position,duration,width,height,generation;
- boolean prepared,playingWanted=true,direct,finished,failed;
+ boolean prepared,playingWanted=true,direct,finished,failed,seeking;
+ int seekTarget;
  private AudioManager audio;
  private MediaSession session;
  private final Handler handler=new Handler(Looper.getMainLooper());
@@ -37,8 +38,8 @@ public final class NativePlaybackService extends Service {
  }
  void attach(SurfaceHolder h){surface=h;if(player!=null)try{player.setDisplay(h);}catch(Exception ignored){}}
  void detach(SurfaceHolder h){if(surface==h){surface=null;if(player!=null)try{player.setDisplay(null);}catch(Exception ignored){}}}
- void capture(){if(prepared&&player!=null)try{position=player.getCurrentPosition();}catch(Exception ignored){}}
- private void release(){generation++;prepared=false;MediaPlayer old=player;player=null;NativeVideoActivity.RangeSource rs=source;source=null;if(rs!=null)rs.close();if(old!=null)try{old.release();}catch(Exception ignored){}}
+ void capture(){if(prepared&&player!=null&&!seeking)try{position=player.getCurrentPosition();}catch(Exception ignored){}}
+ private void release(){generation++;prepared=false;seeking=false;MediaPlayer old=player;player=null;NativeVideoActivity.RangeSource rs=source;source=null;if(rs!=null)rs.close();if(old!=null)try{old.release();}catch(Exception ignored){}}
  private void load(){
   release();failed=false;finished=false;status="Đang kết nối video…";duration=width=height=0;final int g=generation;
   final MediaPlayer m=new MediaPlayer();player=m;
@@ -46,6 +47,7 @@ public final class NativePlaybackService extends Service {
   m.setAudioAttributes(new AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_MEDIA).setContentType(AudioAttributes.CONTENT_TYPE_MOVIE).build());
   m.setWakeMode(this,PowerManager.PARTIAL_WAKE_LOCK);
   m.setOnPreparedListener(p->{if(g!=generation)return;prepared=true;status="";duration=p.getDuration();width=p.getVideoWidth();height=p.getVideoHeight();if(position>0)seek(position);if(playingWanted)resume();publish();});
+  m.setOnSeekCompleteListener(p->{if(g==generation){seeking=false;capture();status="";publish();}});
   m.setOnVideoSizeChangedListener((p,w,h)->{if(g==generation){width=w;height=h;}});
   m.setOnInfoListener((p,what,extra)->{if(g==generation){if(what==MediaPlayer.MEDIA_INFO_BUFFERING_START)status="Đang tải đoạn video…";if(what==MediaPlayer.MEDIA_INFO_BUFFERING_END)status="";}return false;});
   m.setOnCompletionListener(p->{if(g==generation){position=duration;playingWanted=false;finished=true;publish();}});
@@ -56,7 +58,7 @@ public final class NativePlaybackService extends Service {
  }
  private void failure(){capture();if(!direct){direct=true;load();return;}release();failed=true;playingWanted=false;status="Chưa phát được video. Kiểm tra mạng rồi thử lại.";publish();}
  void retry(){capture();direct=false;playingWanted=true;load();}
- void seek(int target){if(!prepared||player==null)return;try{position=Math.max(0,Math.min(target,duration));if(Build.VERSION.SDK_INT>=26)player.seekTo(position,MediaPlayer.SEEK_CLOSEST);else player.seekTo(position);publish();}catch(Exception ignored){}}
+ void seek(int target){if(!prepared||player==null)return;try{position=Math.max(0,Math.min(target,duration));seekTarget=position;seeking=true;status="Đang tải đoạn video…";if(Build.VERSION.SDK_INT>=26)player.seekTo(position,MediaPlayer.SEEK_CLOSEST_SYNC);else player.seekTo(position);publish();}catch(Exception ignored){seeking=false;}}
  void pause(){playingWanted=false;if(prepared&&player!=null)try{player.pause();}catch(Exception ignored){}capture();publish();}
  void resume(){if(failed){retry();return;}playingWanted=true;if(prepared&&player!=null)try{if(audio.requestAudioFocus(focus,AudioManager.STREAM_MUSIC,AudioManager.AUDIOFOCUS_GAIN)==AudioManager.AUDIOFOCUS_REQUEST_GRANTED){if(finished){finished=false;seek(0);}player.start();}else playingWanted=false;}catch(Exception ex){failure();}publish();}
  boolean playing(){if(prepared&&player!=null)try{return player.isPlaying();}catch(Exception ignored){}return false;}
