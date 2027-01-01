@@ -12,8 +12,8 @@ async function issue(token){
   if(!r.ok){const detail=await r.json().catch(()=>({}));return fail(detail.error||'Chưa xác minh được '+name+'. Hãy thử lại.')}
   const {code,email}=await r.json();if(!/^[a-f0-9]{64}$/.test(code))return fail()
   msg.textContent='Đã xác minh '+(email||name)+'. Bấm Mở lại ứng dụng PTF hoặc chuyển sang ứng dụng để hoàn tất đăng nhập.'
-  btn.hidden=true;link.href='intent://login/'+code+'#Intent;scheme=ptfmobile;package=vn.ptf.mobile;end';link.hidden=false
-  setTimeout(()=>{if(document.visibilityState==='visible')location.href='ptfmobile://login/'+code},500)
+  const next=location.hash.slice(1).split(':').includes('next'),scheme=next?'ptfmobilev2':'ptfmobile',pkg=next?'vn.ptf.mobile.next':'vn.ptf.mobile';btn.hidden=true;link.href='intent://login/'+code+'#Intent;scheme='+scheme+';package='+pkg+';end';link.hidden=false
+  setTimeout(()=>{if(document.visibilityState==='visible')location.href=scheme+'://login/'+code},500)
   try{
    let install=localStorage.getItem('ptf.device39');if(!/^[0-9a-f]{64}$/.test(install)){install=Array.from(crypto.getRandomValues(new Uint8Array(32)),b=>b.toString(16).padStart(2,'0')).join('');localStorage.setItem('ptf.device39',install)}
    const invite=JSON.parse(localStorage.getItem('ptf.invite39')||'null'),ref=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode('invite39/'+challenge))),b=>b.toString(16).padStart(2,'0')).join(''),tag=invite?.until>Date.now()?invite.tag:''

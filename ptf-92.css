@@ -70,3 +70,54 @@ html body dialog.ptf-video-warning77 .ptf-video-actions77 > :is(button,a) {
  html body .comment-actions.comment-actions79 > button[type="submit"] .send-label {display:none!important}
  html body .comment-actions.comment-actions79 > button[type="submit"] .send-mobile {display:inline-flex!important;align-items:center;justify-content:center;line-height:1}
 }
+
+/* Shared dialogs: retain scroll behavior without visible scrollbars. */
+html body dialog,html body dialog *,html body [role="dialog"],html body [role="dialog"] * {
+ scrollbar-width:none!important;-ms-overflow-style:none;
+}
+html body dialog::-webkit-scrollbar,html body dialog *::-webkit-scrollbar,
+html body [role="dialog"]::-webkit-scrollbar,html body [role="dialog"] *::-webkit-scrollbar {
+ width:0!important;height:0!important;display:none!important;
+}
+html body dialog.ptf-policy89 {
+ position:fixed!important;overflow:auto!important;box-sizing:border-box!important;
+}
+html body dialog.ptf-policy89 > .ptf-policy-close93 {
+ position:sticky!important;top:0!important;float:right!important;
+ z-index:5!important;margin:-10px -10px 0 0!important;
+ display:grid!important;place-items:center!important;box-sizing:border-box!important;
+ width:32px!important;height:32px!important;min-width:32px!important;min-height:32px!important;
+ padding:0!important;border:1px solid color-mix(in srgb,currentColor 20%,transparent)!important;
+ border-radius:5px!important;background:Canvas!important;color:CanvasText!important;
+ font-size:22px!important;line-height:1!important;
+}
+html body .notification-box .bell-panel,html body .notification-box .bell-panel * {
+ scrollbar-width:thin!important;scrollbar-color:#aaa transparent!important;
+}
+html body .notification-box .bell-panel::-webkit-scrollbar,html body .notification-box .bell-panel *::-webkit-scrollbar {width:4px!important;height:4px!important;display:block!important}
+html body .notification-box .bell-panel::-webkit-scrollbar-thumb,html body .notification-box .bell-panel *::-webkit-scrollbar-thumb {background:#aaa!important;border-radius:999px!important}
+html body .push-control92{display:none!important}
+html body dialog.ptf-notify-dialog93 {
+ width:min(430px,calc(100% - 32px));border:1px solid #ddd;border-radius:22px;
+ padding:26px;box-sizing:border-box;text-align:center;background:Canvas;color:CanvasText;
+}
+.ptf-notify-dialog93::backdrop{background:#0007}
+.ptf-notify-dialog93 h2{font-size:20px;margin:10px 0}
+.ptf-notify-dialog93 p{font-size:14px;line-height:1.6}
+.ptf-notify-actions93{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:16px}
+.ptf-notify-actions93 button{border:1px solid #aaa;border-radius:999px;padding:10px;font-weight:600}
+.ptf-notify-actions93 button:last-child{background:#151515;color:white}
+html body dialog.ptf-policy89 {
+ overflow:hidden!important;padding:22px!important;
+ max-height:min(82dvh,720px)!important;
+ border-radius:18px!important;
+}
+html body dialog.ptf-policy89 > .ptf-policy-close93 {
+ position:absolute!important;top:12px!important;right:12px!important;
+ float:none!important;margin:0!important;
+}
+html body dialog.ptf-policy89 > .ptf-policy-content93 {
+ overflow-y:auto;overscroll-behavior:contain;max-height:calc(min(82dvh,720px) - 116px);
+ padding:0 2px 5px;
+}
+@media(max-width:600px){html body dialog.ptf-policy89{width:calc(100% - 24px)!important;padding:18px!important}}
