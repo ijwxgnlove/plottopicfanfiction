@@ -138,3 +138,65 @@ html body dialog.ptf-policy89 > .ptf-policy-content93 {
  }
  html body .notification-box .bell-panel .bell-list > button{padding:8px 10px!important}
 }
+
+/* PTF 95 – welcome, Prime and compact checkout */
+dialog.welcome95{width:min(860px,94vw);max-width:none;max-height:94dvh;border:1px solid #ddd;border-radius:24px;padding:20px;box-sizing:border-box;background:Canvas;color:CanvasText;overflow:auto;scrollbar-width:none}
+dialog.welcome95::backdrop,dialog.prime-modal95::backdrop{background:#17171bb0;backdrop-filter:blur(5px)}
+.welcome-grid95{display:grid;grid-template-columns:minmax(0,42%) minmax(0,1fr);gap:24px;align-items:center}
+.welcome-grid95 img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:16px}
+.welcome-copy95{display:grid;gap:14px;line-height:1.55}
+.welcome-copy95 h2{font-size:clamp(21px,2.8vw,33px);font-weight:900;line-height:1.15}
+.welcome-copy95 p{font-size:14px;margin:0}
+.welcome-copy95 .prime-primary95{justify-self:start}
+.prime-close95{position:absolute;right:10px;top:10px;width:32px;height:32px;border:1px solid #9996;border-radius:7px;display:grid;place-items:center;background:Canvas;color:CanvasText;font-size:20px;z-index:2}
+.prime-primary95,.prime-button95{border:1px solid currentColor;border-radius:11px;padding:10px 14px;min-height:40px;font-weight:700;font-size:13px;cursor:pointer}
+.prime-primary95{background:#151515;color:white;border-color:#151515}
+html.dark .prime-primary95{background:#fff;color:#151515;border-color:#fff}
+.prime-primary95:disabled,.prime-button95:disabled{opacity:.5;cursor:not-allowed}
+.prime-grid95{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px}
+.prime-card95{display:grid;gap:8px;border:1px solid #8885;border-radius:14px;padding:15px;align-content:start}
+.prime-card95 h3{font-size:18px;font-weight:800}
+.prime-day95{color:#858891}
+.prime-week95{background:linear-gradient(110deg,#4196ce,#c8eaff,#62a8d1);background-clip:text;color:transparent}
+.prime-month95{background:linear-gradient(105deg,#150b22,#6b25a2,#bb3ae2,#261135);background-clip:text;color:transparent}
+html.dark .prime-month95{background-image:linear-gradient(110deg,#a69abf,#c883ff,#f0b5ff)}
+.prime-modal95{position:fixed;inset:0;margin:auto;width:min(470px,94vw);max-height:94dvh;overflow:auto;scrollbar-width:none;padding:20px;border-radius:18px;border:1px solid #8885;background:Canvas;color:CanvasText;display:grid;gap:10px}
+.prime-modal95:not([open]){display:none}
+.prime-modal95 h2{font-size:20px;font-weight:800;margin:0}
+.coupon95{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:7px;align-items:center}
+.coupon95 input,.prime-admin95 input,.prime-admin95 select{background:Canvas;color:CanvasText;border:1px solid #8886;border-radius:9px;padding:9px;min-width:0;width:100%;font-size:13px}
+.coupon95 small{grid-column:1/-1;line-height:1.3}
+.prime-admin95{display:grid;gap:12px}
+.prime-admin95 form{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr) auto;gap:8px}
+.prime-admin95 li{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px;border-bottom:1px solid #8884}
+html body dialog.purchase90:not(.batch90){width:min(510px,95vw)!important;padding:20px!important;max-height:94dvh!important;overflow:auto!important;scrollbar-width:none!important;gap:8px!important}
+html body dialog.purchase90:not(.batch90) .offer86,html body dialog.purchase90:not(.batch90) .due66{padding:9px 12px!important;margin:3px 0!important;gap:4px!important}
+html body dialog.purchase90:not(.batch90) .offer86 p,html body dialog.purchase90:not(.batch90) .due66 p{margin:2px 0!important;line-height:1.32!important}
+html body dialog.purchase90:not(.batch90) button:not(.close86){min-height:36px!important;padding:8px 12px!important;margin-top:3px!important}
+html body dialog.purchase90:not(.batch90) h2{margin:0!important}
+.notice-all95{width:100%;border:1px solid #8885;border-radius:10px;text-align:center;padding:10px;font-size:13px;font-weight:700;margin-top:8px}
+html body #root .bell-panel.notice-page95{position:fixed!important;inset:var(--ptf-header-height,72px) 0 0!important;margin:0!important;padding:20px max(16px,calc((100vw - 760px)/2)) 80px!important;width:100vw!important;max-width:none!important;max-height:none!important;height:auto!important;border:0!important;border-radius:0!important;overflow:auto!important;box-shadow:none!important;z-index:45!important}
+.notice-page95 .bell-list{max-height:none!important;overflow:visible!important}
+@media(max-width:767px){
+ dialog.welcome95{padding:14px;width:94vw;border-radius:17px}
+ .welcome-grid95{grid-template-columns:1fr;gap:13px}
+ .welcome-grid95 img{width:min(100%,180px);aspect-ratio:1;justify-self:center}
+ .welcome-copy95{gap:9px}
+ .welcome-copy95 p{font-size:12.5px;line-height:1.45}
+ .welcome-copy95 .prime-primary95{justify-self:stretch}
+ .prime-grid95{grid-template-columns:1fr;gap:8px}
+ .prime-card95{grid-template-columns:minmax(0,1fr) auto;align-items:center}
+ .prime-card95 .prime-primary95{grid-column:2;grid-row:1/3}
+ .prime-admin95 form{grid-template-columns:1fr 1fr}
+ html body #root .bell-panel:not(.notice-page95){width:calc(100vw - 16px)!important;max-width:none!important;left:8px!important;right:8px!important;max-height:min(48dvh,420px)!important}
+ html body #root .bell-panel:not(.notice-page95) .bell-filters,html body #root .bell-panel:not(.notice-page95) .filters66,html body #root .bell-panel:not(.notice-page95) .notice-status81{display:none!important}
+ html body #root .bell-panel:not(.notice-page95) .bell-list{max-height:none!important;overflow:visible!important}
+}
+html body dialog.gate66.purchase90[open] button.close86{position:absolute!important;right:12px!important;top:12px!important;width:30px!important;height:30px!important;min-height:30px!important;min-width:30px!important;max-width:30px!important;padding:0!important;margin:0!important;border-radius:7px!important;display:grid!important;place-items:center!important;line-height:1!important;font-size:19px!important}
+html body dialog.gate66.purchase90:not(.batch90)[open]{padding:18px!important;max-height:94dvh!important}
+html body dialog.gate66.purchase90:not(.batch90)[open] .offer86,html body dialog.gate66.purchase90:not(.batch90)[open] .due66{padding:10px 12px!important;margin:4px 0!important}
+html body dialog.gate66.purchase90:not(.batch90)[open] .work86{margin:4px 0!important}
+html body dialog.gate66.purchase90:not(.batch90)[open] .offer86 p{font-size:13px!important;line-height:1.4!important}
+html body dialog.gate66.purchase90:not(.batch90)[open] h2{padding-right:35px!important}
+html body dialog.gate66.purchase90:not(.batch90)[open] .offerPrice86{font-size:19px!important}
+html body dialog.gate66.purchase90:not(.batch90)[open] .full86{margin-top:5px!important}
