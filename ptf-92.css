@@ -1,1 +1,48 @@
 .push-control92{display:flex;align-items:center;flex-wrap:wrap;gap:7px;padding:8px 0;border-block:1px solid #ddd;font-size:12px}.dark .push-control92{border-color:#444}.push-control92>div:first-child{flex:1;min-width:120px}.push-control92 small{display:block;opacity:.7;font-size:11px}.push-actions92{display:flex;gap:5px}.push-actions92 button{border:1px solid #aaa;border-radius:999px;padding:6px 10px}.push-control92 p{flex-basis:100%;font-size:12px;margin:0}
+/* Equal platform and tour controls even when link/button defaults differ. */
+.install-panel .install-platform91,
+.install-panel .actions66 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 8px;
+}
+.install-panel .install-platform91 > a.primary,
+.install-panel .install-platform91 > button.primary {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  align-self: stretch;
+  width: 100%;
+  height: 48px;
+  min-height: 48px;
+  max-height: 48px;
+  margin: 0;
+  padding: 0 10px;
+  border-radius: 999px;
+  line-height: 1.2;
+  white-space: nowrap;
+  text-align: center;
+  font: inherit;
+  font-weight: 700;
+  font-size: 14px;
+  text-decoration: none;
+}
+.install-panel .install-platform91 > .primary svg {
+  flex: 0 0 17px;
+  width: 17px;
+  height: 17px;
+}
+.install-panel .actions66 > button {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 46px;
+  margin: 0;
+  padding: 8px;
+  line-height: 1.35;
+  text-align: center;
+}
