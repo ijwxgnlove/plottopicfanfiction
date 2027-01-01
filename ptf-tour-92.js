@@ -12,7 +12,7 @@ export function tourDecision82({uid,role,ready,pending=false,seen=false,blocked=
  return pending?'full':seen?'none':'update';
 }
 const login=['Đăng nhập Google & Facebook','Xác minh trong trình duyệt, lưu phiên dài hơn và đồng bộ với đúng tài khoản.'];
-const video=['Ăn đêm · APK 2.20','Trình phát Android hỗ trợ nghe nền khi tắt màn hình, có điều khiển trong thông báo.'];
+const video=['Ăn đêm · APK 2.22','Tối ưu tải đoạn đầu, tải trước các byte video công khai, nối lại khi tua và duy trì phát nền.'];
 const help=['Mở khóa chương','Kiểm tra đúng số dư và quyền sở hữu, xác nhận giá trước mua chương, mua hàng loạt hoặc trọn bộ, nhận xác nhận sau mua và giữ ngày đăng chương.'];
 const helpOwner=['Kiểm tra giao dịch','Phân biệt quyền đọc miễn phí tạm thời với sở hữu chương lâu dài; xác nhận mua chống trừ điểm lặp.'];
 const entry=["Màn hình chào PTF","Mèo chạy tải giao diện, cảnh báo khi vào lần đầu hoặc sau cập nhật, thông báo APK mới."];
