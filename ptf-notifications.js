@@ -31,13 +31,14 @@ self.addEventListener('push', (event) => {
   try { data = event.data?.json(); } catch { data = null; }
   const tag = data?.tag;
   if (typeof tag !== 'string' ||
-      !/^(ptf-web-push-test|(dm|channel|chapter):[\w-]{1,128}:[\w-]{1,128}|(follow|post):[\w-]{1,128})$/.test(tag)) return;
+      !/^(ptf-web-push-test|(dm|channel|chapter):[\w-]{1,128}:[\w-]{1,128}|(follow|post|reply):[\w-]{1,128})$/.test(tag)) return;
   const [kind, id, detail] = tag.split(':');
   const descriptions = {
     'ptf-web-push-test': 'Thông báo thử Web Push từ PTF.',
     dm: 'Bà có tin nhắn riêng mới trên PTF.',
     channel: 'Kênh của bà có tin nhắn mới trên PTF.',
     follow: 'Bà có lượt theo dõi mới trên PTF.',
+    reply: 'Bà có phản hồi mới trên PTF.',
     post: 'Tác giả bà theo dõi vừa đăng bài mới.',
     chapter: 'Tác giả bà theo dõi vừa đăng chương mới.',
   };
