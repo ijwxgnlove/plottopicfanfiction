@@ -68,15 +68,18 @@ export function PTFNightNotice77({ react: React, episode, onBack, children, requ
   const description = React.useId();
   const show = !consent && !episode.locked && !!episode.videoId;
   const ref = React.useRef(null);
-  const [youtube, setYoutube] = React.useState(episodeYoutubeUrl(episode));
-  const [loadingLink, setLoadingLink] = React.useState(show && !!request);
+  // An existing author-provided URL is ready immediately; only retrieve the
+  // saved episode metadata when this listing did not include that field.
+  const supplied = episodeYoutubeUrl(episode);
+  const [retrieved, setRetrieved] = React.useState("");
+  const youtube = supplied || retrieved;
   React.useEffect(() => {
-    if (!show || !request) return;
+    setRetrieved("");
+    if (!show || supplied || !request || !episode.id) return;
     let alive = true;
-    getYoutube78(request, episode).then(link => { if(alive) setYoutube(link || episodeYoutubeUrl(episode)); })
-      .catch(() => {}).finally(() => { if(alive) setLoadingLink(false); });
+    getYoutube78(request, episode).then(link => { if (alive) setRetrieved(link); }).catch(() => {});
     return () => { alive = false; };
-  }, [show, episode.id, episode.videoId, request]);
+  }, [show, supplied, episode.id, episode.videoId, request]);
 
   React.useLayoutEffect(() => {
     if (!show) return;
@@ -108,12 +111,10 @@ export function PTFNightNotice77({ react: React, episode, onBack, children, requ
       "Do lỗi đường truyền tín hiệu bị cá mặp cắn cáp, video khi phát đoạn đầu sẽ hơi lâu hoặc khi tua video sẽ có phân đoạn bị gián đoạn, bạn vui lòng thông cảm cho mình nha ⊹˚.♡"),
     h("div", { className: "ptf-video-actions77" },
       h("button", { type: "button", className: "ptf-video-consent77", autoFocus: true, onClick: () => setConsent(true) }, "Đồng ý"),
-      h("button", { type: "button", onClick: onBack }, "Quay lại"),
       youtube
         ? h("a", { href: youtube, rel: "noopener noreferrer" }, "YouTube")
         : h("button", { type: "button", disabled: true, title: "Tập này chưa có liên kết YouTube" }, "YouTube")
-    ),
-    !youtube && h("small", { className: "ptf-video-no-link77" }, loadingLink ? "Đang kiểm tra liên kết YouTube…" : "Tập này chưa có liên kết YouTube.")
+    )
   );
 }
 

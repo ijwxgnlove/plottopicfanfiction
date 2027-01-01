@@ -46,3 +46,27 @@
   line-height: 1.35;
   text-align: center;
 }
+
+/* Video warning: exactly two equal actions, including narrow Android WebViews. */
+html body dialog.ptf-video-warning77 .ptf-video-actions77 {
+ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; align-items:stretch;
+}
+html body dialog.ptf-video-warning77 .ptf-video-actions77 > :is(button,a) {
+ box-sizing:border-box; width:100%; height:44px; min-height:44px; margin:0; padding:8px !important; white-space:nowrap;
+}
+/* Keep the compact send action at the far right of the visible tools row. */
+@media(max-width:767px) {
+ html body .comment-actions.comment-actions79 {
+  display:flex!important; align-items:center!important; flex-wrap:nowrap!important; gap:4px!important;
+ }
+ html body .comment-actions.comment-actions79 .comment-tools79 {
+  display:flex!important; align-items:center!important; flex:1 1 auto!important; min-width:0!important; flex-wrap:nowrap!important; gap:4px!important; overflow-x:auto;
+ }
+ html body .comment-actions.comment-actions79 > button[type="submit"] {
+  flex:0 0 36px!important; width:36px!important; min-width:36px!important; max-width:36px!important;
+  height:36px!important; min-height:36px!important; margin:0 0 0 auto!important; padding:0!important;
+  display:inline-flex!important; align-items:center!important; justify-content:center!important; border-radius:8px!important;
+ }
+ html body .comment-actions.comment-actions79 > button[type="submit"] .send-label {display:none!important}
+ html body .comment-actions.comment-actions79 > button[type="submit"] .send-mobile {display:inline-flex!important;align-items:center;justify-content:center;line-height:1}
+}
