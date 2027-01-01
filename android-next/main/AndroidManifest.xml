@@ -1,0 +1,37 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+ <uses-permission android:name="android.permission.INTERNET"/>
+ <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>
+ <uses-permission android:name="android.permission.FOREGROUND_SERVICE"/>
+ <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK"/>
+ <uses-permission android:name="android.permission.WAKE_LOCK"/>
+ <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
+ <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>
+ <application android:label="Plot Topic Fanfiction" android:usesCleartextTraffic="false" android:icon="@drawable/ptf" android:theme="@android:style/Theme.Material.Light.NoActionBar" android:allowBackup="false">
+  <service android:name="vn.ptf.reader.PtfNotificationJob" android:permission="android.permission.BIND_JOB_SERVICE" android:exported="false"/>
+  <service android:name="vn.ptf.reader.ListenerService" android:foregroundServiceType="mediaPlayback" android:exported="false" android:stopWithTask="true"/>
+  <service android:name="vn.ptf.reader.NativePlaybackService" android:foregroundServiceType="mediaPlayback" android:exported="false" android:stopWithTask="true"/>
+  <activity android:name="vn.ptf.reader.NativeVideoActivity" android:exported="false" android:screenOrientation="sensorLandscape" android:configChanges="orientation|screenSize|keyboardHidden"/>
+  <activity android:launchMode="singleTask" android:configChanges="orientation|screenSize|keyboardHidden" android:name="vn.ptf.reader.MainActivity" android:exported="true">
+
+   <intent-filter><action android:name="android.intent.action.VIEW"/><category android:name="android.intent.category.DEFAULT"/><category android:name="android.intent.category.BROWSABLE"/><data android:scheme="ptfmobilev2" android:host="login"/></intent-filter>
+  </activity>
+  <activity-alias android:name="vn.ptf.reader.IconBasic" android:targetActivity="vn.ptf.reader.MainActivity" android:enabled="true" android:exported="true" android:icon="@drawable/ptf">
+   <intent-filter>
+    <action android:name="android.intent.action.MAIN"/>
+    <category android:name="android.intent.category.LAUNCHER"/>
+   </intent-filter>
+  </activity-alias>
+  <activity-alias android:name="vn.ptf.reader.IconBlue" android:targetActivity="vn.ptf.reader.MainActivity" android:enabled="false" android:exported="true" android:icon="@drawable/ptf_blue">
+   <intent-filter>
+    <action android:name="android.intent.action.MAIN"/>
+    <category android:name="android.intent.category.LAUNCHER"/>
+   </intent-filter>
+  </activity-alias>
+  <activity-alias android:name="vn.ptf.reader.IconTet" android:targetActivity="vn.ptf.reader.MainActivity" android:enabled="false" android:exported="true" android:icon="@drawable/ptf_tet">
+   <intent-filter>
+    <action android:name="android.intent.action.MAIN"/>
+    <category android:name="android.intent.category.LAUNCHER"/>
+   </intent-filter>
+  </activity-alias>
+ </application>
+</manifest>

@@ -1,0 +1,25 @@
+name: Build PTF Android unsigned
+on:
+  push:
+    branches: [main]
+    paths: ['android-next/**', '.github/workflows/ptf-android-next.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Install SDK tools
+        run: sdkmanager "platforms;android-35" "build-tools;35.0.0"
+      - name: Compile and package
+        run: bash android-next/build.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ptf-android-2.21-unsigned
+          path: android-next/out/
