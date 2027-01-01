@@ -1,0 +1,24 @@
+#ptf-entry87{position:fixed;inset:0;z-index:2147483100;display:grid;place-items:center;background:#fff;color:#171717;padding:max(16px,env(safe-area-inset-top)) 18px max(16px,env(safe-area-inset-bottom));box-sizing:border-box;font:14px/1.65 "Plus Jakarta Sans",system-ui,sans-serif}
+#ptf-entry87[hidden]{display:none!important}
+#ptf-entry87 .entry-card87{width:min(100%,480px);box-sizing:border-box;max-height:calc(100dvh - 36px);overflow:auto;scrollbar-width:none;border:1px solid #e1e1e1;border-radius:24px;padding:26px 26px 24px;text-align:center;box-shadow:0 12px 48px #0000000d;background:white}
+#ptf-entry87 img{display:block;width:58px;height:58px;object-fit:contain;margin:0 auto 12px}
+#ptf-entry87 h2{margin:3px 0 14px;font-weight:800;font-size:23px;color:#151515}
+#ptf-entry87 p{font-size:14px;text-align:left;line-height:1.65;margin:0 0 20px;white-space:normal}
+#ptf-entry87 .entry-actions87{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+#ptf-entry87 button{border:1px solid #c8c8c8;border-radius:999px;background:white;padding:12px 9px;color:#151515;font-weight:700;font-size:14px;cursor:pointer;min-height:44px}
+#ptf-entry87 button.accept87{background:#111;color:#fff;border-color:#111}
+#ptf-entry87 button:focus-visible{outline:2px solid #444;outline-offset:3px}
+#ptf-entry87 .entry-card87::-webkit-scrollbar{display:none}
+#ptf-intro .splash-cat{width:34px;height:29px;bottom:8px;background:center/contain no-repeat url('/plottopicfanfiction/ptf-run-cat87.png');color:inherit}
+html.dark #ptf-intro .splash-cat{filter:invert(1)}
+#ptf-intro .splash-cat.running{animation:cat-bounce87 .20s ease-in-out infinite alternate}
+@keyframes cat-bounce87{from{translate:0 0}to{translate:0 -3px}}
+@media(prefers-reduced-motion:reduce){#ptf-intro .splash-cat.running{animation:none}}
+@media(max-width:380px){#ptf-entry87 .entry-card87{padding:19px 17px}#ptf-entry87 p{font-size:13px;line-height:1.6}}
+dialog.app-update87{max-width:420px;width:calc(100% - 28px);margin:auto;border-radius:24px;padding:24px;text-align:center;background:#fff;color:#111;border:1px solid #ddd;max-height:90dvh;overflow:auto}
+html.dark dialog.app-update87{background:#151515;color:#fff;border-color:#555}
+dialog.app-update87::backdrop{background:#0006;backdrop-filter:blur(4px)}
+.app-update87 h2{font-size:20px;font-weight:800;margin:8px 0}
+.app-update87 p{margin:12px 0;line-height:1.6}
+.app-update87 a,.app-update87 button{display:block;border-radius:999px;border:1px solid currentColor;padding:11px 14px;margin-top:9px;text-align:center;width:100%;box-sizing:border-box}
+.app-update87 a{background:#111;color:white;text-decoration:none}html.dark .app-update87 a{background:white;color:#111}
