@@ -508,3 +508,28 @@ html.dark body #root .ptf-readme-expand77,.dark #root .ptf-readme-expand77{backg
 .moderator-image105 button{border:1px solid #aaa;padding:5px 9px;border-radius:999px;font-size:11px}
 .moderator-image105 span{font-size:11px}
 .news-card .post-actions103{flex-wrap:nowrap!important}
+
+/* 106 — compact selected conversation, chapter rows, floating reactions and post settings. */
+html body #root .dm-selected106{background:#fff!important;color:#171717!important;box-shadow:inset 0 0 0 1px #d4d4d4;gap:8px}
+html.dark body #root .dm-selected106,.dark #root .dm-selected106{background:#202020!important;color:#fff!important;box-shadow:inset 0 0 0 1px #555}
+@media(max-width:767px){
+ html body #root .overview-chapters .chapter-summary{display:flex!important;flex-wrap:wrap!important;align-items:center!important;justify-content:flex-start!important;column-gap:9px!important;row-gap:3px!important;padding:0!important}
+ html body #root .overview-chapters .chapter-summary>.chapter-title106{flex:1 1 auto!important;width:auto!important;min-width:0!important;max-width:100%!important;overflow-wrap:anywhere!important}
+ html body #root .overview-chapters .chapter-summary>.chapter-date106{flex:0 0 auto!important;text-align:left!important;margin:0!important;width:auto!important;max-width:100%!important;white-space:nowrap!important}
+ html body #root .overview-chapters .chapter-summary>[aria-label="Cảnh báo nội dung chương"]{order:3!important;flex-basis:100%!important}
+ html body #root .overview-chapters li>a{padding-block:9px!important;gap:0!important}
+}
+.reaction-pop103.reaction-float106{position:fixed!important;z-index:2147483000!important;bottom:auto!important;right:auto!important;left:8px;top:8px;visibility:hidden;max-width:calc(100vw - 16px);gap:4px!important;overflow:visible!important;pointer-events:auto!important}
+.reaction-float106 .reader-rx{display:inline-flex!important;align-items:center!important;justify-content:center!important;min-width:32px!important;min-height:32px!important;padding:6px!important;border:0!important;border-radius:999px!important;background:transparent!important;color:#171717!important}
+.reaction-float106 .reader-rx[aria-pressed=true]{background:#111!important;color:white!important}
+.reaction-float106.reaction-dark106{background:#202020!important;color:#fff!important;border-color:#555!important}
+.reaction-float106.reaction-dark106 .reader-rx{color:#fff!important}
+.reaction-float106.reaction-dark106 .reader-rx[aria-pressed=true]{background:#fff!important;color:#111!important}
+html body #root .post-actions103 .post-reactions77 .reader-rx{border:0!important;box-shadow:none!important;border-radius:0!important;background:transparent!important;color:inherit!important;padding:4px 5px!important;min-width:26px!important}
+html body #root .post-actions103 .post-reactions77 .reader-rx[aria-pressed=true]{color:#111!important}
+html body #root .post-actions103 .post-reactions77 .reader-rx[aria-pressed=true] svg{fill:currentColor!important}
+html.dark body #root .post-actions103 .post-reactions77 .reader-rx[aria-pressed=true],.dark #root .post-actions103 .post-reactions77 .reader-rx[aria-pressed=true]{color:#fff!important}
+html body #root .post-settings-menu106{z-index:150!important;min-width:200px!important;width:max-content!important;max-width:min(275px,calc(100vw - 42px))!important;padding:5px!important;border-radius:10px!important}
+html body #root .post-settings-menu106>button{padding:9px 11px!important;text-align:left!important;white-space:normal!important}
+html body #root .post-policy106{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:5px!important;padding:8px 10px!important;font-weight:600!important;font-size:12px!important;border-block:1px solid #8883!important}
+html body #root .post-policy106 select{width:100%!important;max-width:100%!important;min-width:0!important;min-height:36px!important;font-size:12px!important;border-radius:7px!important}
