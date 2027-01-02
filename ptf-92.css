@@ -372,3 +372,20 @@ html body :is(dialog.purchase90,dialog.prime-modal95) .coupon95 small{line-heigh
   html body dialog.welcome95[open] .welcome-copy95{gap:8px!important}
  }
 }
+
+
+/* 101: four evenly sized mission categories and a single Prime tab. */
+html body #root .cat-page .cat-tabs{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:10px!important;align-items:stretch!important}
+html body #root .cat-page .cat-tabs>button{box-sizing:border-box!important;width:100%!important;min-width:0!important;min-height:76px!important;height:100%!important;display:flex!important;align-items:center!important;gap:10px!important}
+.cat-page .cat-tabs>button>div{min-width:0}
+.cat-page .cat-tabs>button b{overflow-wrap:anywhere}
+.cat-page .prime-benefits101{display:grid;gap:7px;margin:10px 0 14px;padding-left:22px;list-style:disc;font-size:14px;line-height:1.5}
+.cat-page .prime-status101{margin-top:6px;font-weight:600}
+.cat-page .daily-heading101{font-size:18px;font-weight:700;margin:16px 0 8px}
+.cat-page .daily-cards101{margin-top:16px}
+.cat-page .prime-card95{grid-template-rows:auto 1fr auto}
+@media(max-width:767px){
+ html body #root .cat-page .cat-tabs{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}
+ html body #root .cat-page .cat-tabs>button{min-height:72px!important}
+ .cat-page .prime-card95{grid-template-rows:auto auto}
+}
