@@ -533,3 +533,16 @@ html body #root .post-settings-menu106{z-index:150!important;min-width:200px!imp
 html body #root .post-settings-menu106>button{padding:9px 11px!important;text-align:left!important;white-space:normal!important}
 html body #root .post-policy106{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:5px!important;padding:8px 10px!important;font-weight:600!important;font-size:12px!important;border-block:1px solid #8883!important}
 html body #root .post-policy106 select{width:100%!important;max-width:100%!important;min-width:0!important;min-height:36px!important;font-size:12px!important;border-radius:7px!important}
+/* Override the older layered controls' important declarations, not just the unlayered defaults. */
+@layer ptf62 {
+ html body #root .post-actions103 .post-reactions77 button.reader-rx{border:0!important;border-radius:0!important;box-shadow:none!important;background:transparent!important;color:inherit!important;min-width:26px!important;min-height:30px!important;padding:4px 5px!important}
+ html body #root .post-actions103 .post-reactions77 button.reader-rx[aria-pressed=true] svg{fill:currentColor!important}
+ html body #root .dm-selected106{background:#fff!important;color:#171717!important;box-shadow:inset 0 0 0 1px #d4d4d4!important}
+ html.dark body #root .dm-selected106,.dark #root .dm-selected106{background:#202020!important;color:#fff!important;box-shadow:inset 0 0 0 1px #555!important}
+ @media(max-width:767px){
+  html body #root .overview-chapters .chapter-summary{display:flex!important;flex-wrap:wrap!important;align-items:center!important;justify-content:flex-start!important;column-gap:9px!important;row-gap:3px!important;padding:0!important}
+  html body #root .overview-chapters .chapter-summary>.chapter-title106{flex:1 1 auto!important;width:auto!important;min-width:0!important;max-width:100%!important}
+  html body #root .overview-chapters .chapter-summary>.chapter-date106{flex:0 0 auto!important;text-align:left!important;margin:0!important;width:auto!important;max-width:100%!important}
+  html body #root .overview-chapters li>a{padding-block:9px!important}
+ }
+}
