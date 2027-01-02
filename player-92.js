@@ -630,14 +630,14 @@ function ji({work,chapter,uid,login,grant,back,mode="single"}){
  h('h2',{id:'gate-title'},success?'Mua thành công!':combo?'Mua trọn bộ':batch?'Mua chương':'Mua chương'),
  h('p',{className:'work86'},batch?work.title:chapter.title),
  success?h(X.Fragment,null,h('div',{className:'success86',role:'status'},h('strong',null,'✓ Bạn đã mua '+what+' với giá '+money(bought.price)+'.'),h('p',null,'Số dư hiện tại là '+money(success.balance)+'.')),btn('Đã hiểu',finish,false,'ok66 full86')):
- !uid?h('div',{className:'foot66'},btn('Quay lại',back),btn('Đăng nhập',()=>{back();login()},false,'ok66')):
+ !uid?btn('Đăng nhập',()=>{back();login()},false,'ok66 full86'):
  bill?.noPurchase?h(X.Fragment,null,h('p',null,bill.reason==='author'?'Tác giả không cần mở khóa tác phẩm của mình.':'Bạn đã sở hữu tất cả các chương khóa hiện có hoặc các chương này được tác giả mở miễn phí.'),Number.isFinite(bill.balance)&&h('p',null,'Số dư hiện tại: '+money(bill.balance)),btn('Đã hiểu',back,false,'ok66 full86')):
- !bill?h(X.Fragment,null,h('p',{role:'status'},error||'Đang kiểm tra quyền đọc và số dư…'),h('div',{className:'foot66'},btn('Quay lại',back),error&&btn('Thử lại',()=>request()))):
- combo&&!bill.completed?h(X.Fragment,null,h('p',null,'Ưu đãi trọn bộ chỉ mở khi truyện đã hoàn thành. Bạn có thể mua chương các chương hiện tại.'),btn('Quay lại',back,false,'full86')):
+ !bill?h(X.Fragment,null,h('p',{role:'status'},error||'Đang kiểm tra quyền đọc và số dư…'),error&&btn('Thử lại',()=>request(),false,'full86')):
+ combo&&!bill.completed?h(X.Fragment,null,h('p',null,'Ưu đãi trọn bộ chỉ mở khi truyện đã hoàn thành. Bạn có thể mua các chương hiện tại.'),btn('Đã hiểu',finish,false,'ok66 full86')):
  h(X.Fragment,null,
  eventDiscount>0&&h('div',{className:'special-offer88'},(bill.specialNames||[]).join(' · ')+' · Giảm thêm '+eventDiscount+'%'),
  bill.temporaryUntil>Date.now()&&h('p',{className:'purchase-note90'},'Bạn đang có quyền đọc miễn phí tạm thời đến '+new Date(bill.temporaryUntil).toLocaleString('vi-VN',{timeZone:'Asia/Ho_Chi_Minh'})+'. Mua chương là tùy chọn để sở hữu lâu dài.'),
- combo?h('div',{className:'offer86'},h('strong',null,'Ưu đãi trọn bộ · Giảm 35%'),h('p',null,'Bạn muốn mua trọn bộ “'+work.title+'” với '+bill.count+' chương còn lại? Các chương đã mua không tính lại.'),h('del',null,money(subtotal)),h('strong',{className:'offerPrice86'},money(total))):
+ combo?h('div',{className:'offer86'},h('strong',null,'Ưu đãi trọn bộ · Giảm 35%'),h('p',null,'Mua '+bill.count+' chương còn lại. Các chương đã mua không tính lại.'),h('del',null,money(subtotal)),h('strong',{className:'offerPrice86'},money(total))):
  batch?h(X.Fragment,null,
  h('p',{className:'purchase-summary90'},'Chọn từng chương hoặc chọn tất cả '+bill.count+' chương chưa sở hữu.'),
  h('div',{className:'chapter-shop90'},h('table',null,
@@ -646,8 +646,8 @@ function ji({work,chapter,uid,login,grant,back,mode="single"}){
  h('p',{className:'purchase-summary90'},selected.length?'Bạn muốn mua '+selected.length+' chương đã chọn với giá '+money(total)+'?':'Hãy chọn các chương muốn mua.')):
  h('p',null,'Bạn muốn mua chương “'+chapter.title+'” với giá '+money(total)+'?'),
  h(CouponField95,{scope:mode,count:selected.length,value:code95,set:setCode95,onApplied:setCoupon95,disabled:busy}),due(),error&&h('div',{role:'alert',className:'purchase-error90'},h('p',null,error),btn('Kiểm tra lại giá và số dư',()=>request(),false,'full86')),
- combo?h(X.Fragment,null,btn(busy?'Đang xử lý…':(bill.ownedCount>0?'Nâng cấp trọn bộ':'Mua trọn bộ')+' · '+money(total),()=>request('buy'),!ready,'ok66 full86'),btn('Quay lại',back,false,'full86')):
- h(X.Fragment,null,h('div',{className:'foot66'},btn('Quay lại',back),btn(busy?'Đang xử lý…':'Đồng ý',()=>request('buy'),!ready,'ok66')),!batch&&bill.canReadTemporarily&&btn('Đọc miễn phí tạm thời',()=>request('read'),false,'full86')))
+ combo?btn(busy?'Đang xử lý…':(bill.ownedCount>0?'Nâng cấp trọn bộ':'Mua trọn bộ')+' · '+money(total),()=>request('buy'),!ready,'ok66 full86'):
+ h(X.Fragment,null,btn(busy?'Đang xử lý…':batch?'Mua '+selected.length+' chương':'Mua chương',()=>request('buy'),!ready,'ok66 full86'),!batch&&bill.canReadTemporarily&&btn('Đọc miễn phí tạm thời',()=>request('read'),false,'full86')))
  ),document.body)
 }
 const warning86={"Smut R21+": "Chương này có nhiều cảnh làm tình, miêu tả thô tục, từ ngữ khiêu gợi không phù hợp cho trẻ vị thành niên và học sinh đang thi cử.", "R18+": "Chương này có cảnh làm tình, từ ngữ khiêu gợi không phù hợp cho trẻ vị thành niên và học sinh đang thi cử.", "R16+": "Chương này có nhiều từ ngữ khiêu gợi không phù hợp cho trẻ vị thành niên và học sinh đang thi cử.", "NSFL": "Chương này có nhiều cảnh bạo lực máu me, tra tấn tàn nhẫn phi pháp. Không phù hợp cho trẻ vị thành niên và học sinh đang thi cử."};
@@ -1734,7 +1734,7 @@ function WelcomeGift95({uid}){
  const h=X.createElement,[data,setData]=X.useState(null),[dismiss,hide]=X.useState(false),[busy,wait]=X.useState(false),[msg,say]=X.useState(''),[gift,setGift]=X.useState(null),ref=X.useRef(null),mounted=X.useRef(true)
  X.useEffect(()=>{mounted.current=true;let timer,attempt=0
   const refresh=()=>{if(q.currentUser?.uid!==uid||!q.currentUser?.access?.verified){if(mounted.current)timer=setTimeout(refresh,5000);return}primeApi95('status').then(r=>{if(mounted.current){setData(r);if(!r.eligible&&!r.claimed&&attempt++<2)timer=setTimeout(refresh,15000)}}).catch(()=>{if(mounted.current)timer=setTimeout(refresh,12000)})}
-  const resume=()=>{if(!document.hidden){hide(false);clearTimeout(timer);refresh()}};document.addEventListener('visibilitychange',resume);refresh();return()=>{mounted.current=false;clearTimeout(timer);document.removeEventListener('visibilitychange',resume)}
+  const resume=()=>{if(!document.hidden){hide(false);clearTimeout(timer);refresh()}};document.addEventListener('visibilitychange',resume);window.addEventListener('online',resume);refresh();return()=>{mounted.current=false;clearTimeout(timer);document.removeEventListener('visibilitychange',resume);window.removeEventListener('online',resume)}
  },[uid])
  const open=!!((data?.eligible&&!dismiss)||gift)
  X.useEffect(()=>{if(open&&ref.current&&!ref.current.open)ref.current.showModal();else if(!open&&ref.current?.open)ref.current.close()},[open])
@@ -1756,7 +1756,7 @@ function CouponField95({scope,count,value,set,onApplied,disabled}){
  const h=X.createElement,[msg,say]=X.useState(''),[busy,wait]=X.useState(false)
  const apply=async()=>{wait(true);say('');try{const r=await primeApi95('coupon',{code:value,scope,count});onApplied(r);say(r.pct?'Đã áp dụng · Giảm '+r.pct+'%':'Không dùng mã giảm giá.')}catch(e){onApplied(null);say(e.message)}finally{wait(false)}}
  X.useEffect(()=>{onApplied(null);say('')},[scope,count,value])
- return h('div',{className:'coupon95'},h('input',{value,onChange:e=>set(e.target.value.toUpperCase()),disabled:disabled||busy,maxLength:32,placeholder:'Nhập mã giảm giá (không bắt buộc)','aria-label':'Mã giảm giá'}),h('button',{type:'button',className:'prime-button95',disabled:disabled||busy||!value.trim(),onClick:apply},busy?'Đang kiểm tra…':'Áp dụng'),msg&&h('small',{role:'status'},msg))
+ return h('div',{className:'coupon95'},h('input',{type:'text',value,onChange:e=>set(e.target.value.toUpperCase()),disabled:disabled||busy,maxLength:32,placeholder:'Nhập mã giảm giá (không bắt buộc)','aria-label':'Mã giảm giá'}),h('button',{type:'button',className:'prime-button95',disabled:disabled||busy||!value.trim(),onClick:apply},busy?'Đang kiểm tra…':'Áp dụng'),msg&&h('small',{role:'status'},msg))
 }
 function DailyTasks95({uid,login,navigate,refresh}){
  const h=X.createElement,[data,setData]=X.useState(null),[busy,wait]=X.useState(''),[msg,say]=X.useState('')
@@ -2270,7 +2270,7 @@ html.dark body dialog.gate66{color:var(--tone54,#fff)!important;background:var(-
 .gate66 p{margin:7px 0;overflow-wrap:anywhere}
 .gate66 .line66,.gate66 .due66 p{display:flex;align-items:center;gap:10px}
 .gate66 .line66{min-height:44px;border-bottom:1px solid #8883;cursor:pointer;overflow-wrap:anywhere}
-.gate66 input{width:19px;height:19px;flex:none;accent-color:var(--accent54,#222)}
+.gate66 input[type=checkbox],.gate66 input[type=radio]{width:19px;height:19px;flex:none;accent-color:var(--accent54,#222)}
 .gate66 b{white-space:nowrap;margin-left:auto}
 .gate66 .items66{max-height:26dvh;overflow:auto;overscroll-behavior:contain}
 .gate66 .due66{background:#8881;border-radius:15px!important;padding:7px 14px;margin:14px 0}

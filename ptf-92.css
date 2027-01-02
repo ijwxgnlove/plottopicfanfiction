@@ -223,3 +223,72 @@ html body #root .comment-reactions97>.comment-send97 .send-mobile{display:none}
  html body #root .comment-reactions97>.comment-send97 .send-label{display:none!important}
  html body #root .comment-reactions97>.comment-send97 .send-mobile{display:inline-flex!important;align-items:center;justify-content:center}
 }
+
+/* PTF 99 – compact checkout; match the existing ptf62 dialog layer. */
+@layer ptf62 {
+ html body dialog.gate66.purchase90[open]{
+  box-sizing:border-box!important;width:min(530px,calc(100vw - 24px))!important;
+  max-height:calc(100dvh - 22px)!important;height:fit-content!important;
+  padding:16px 20px!important;display:flex!important;flex-direction:column!important;gap:9px!important;
+  overflow:auto!important;scrollbar-width:none!important;font-size:13px!important;line-height:1.4!important
+ }
+ html body dialog.gate66.purchase90.batch90[open]{width:min(800px,calc(100vw - 24px))!important}
+ html body dialog.gate66.purchase90[open] > :not(.chapter-shop90){flex-shrink:0}
+ html body dialog.gate66.purchase90[open]::before{width:32px!important;height:32px!important;margin:0 auto!important;flex-shrink:0}
+ html body dialog.gate66.purchase90[open] h2{margin:0!important;padding-right:32px!important;font-size:19px!important;line-height:1.25!important}
+ html body dialog.gate66.purchase90[open] p{margin:0!important;line-height:1.4!important}
+ html body dialog.gate66.purchase90[open] .work86{margin:0!important;font-weight:600;overflow-wrap:anywhere}
+ html body dialog.gate66.purchase90[open] :is(.offer86,.due66,.success86){
+  margin:0!important;padding:10px 12px!important;border-radius:12px!important
+ }
+ html body dialog.gate66.purchase90[open] .offer86{display:grid;gap:5px!important}
+ html body dialog.gate66.purchase90[open] .offer86 p{font-size:13px!important}
+ html body dialog.gate66.purchase90[open] .offerPrice86{margin:0!important;font-size:19px!important;line-height:1.25}
+ html body dialog.gate66.purchase90[open] .due66{display:grid;gap:6px!important}
+ html body dialog.gate66.purchase90[open] .due66 p{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+ html body dialog.gate66.purchase90[open] .due66 p b{margin:0;white-space:normal;text-align:right;flex-shrink:0}
+ html body dialog.gate66.purchase90[open] button:not(.close86){border-radius:999px!important;min-height:42px!important;margin:0!important;padding:9px 14px!important;line-height:1.25!important}
+ html body dialog.gate66.purchase90[open] button.full86{width:100%!important}
+ html body dialog.gate66.purchase90[open] .purchase-note90{padding:8px 10px!important}
+ html body dialog.gate66.purchase90[open] button.close86{
+  position:absolute!important;right:12px!important;top:12px!important;width:30px!important;height:30px!important;
+  min-width:30px!important;min-height:30px!important;max-width:30px!important;max-height:30px!important;
+  padding:0!important;margin:0!important;border-radius:6px!important;display:grid!important;place-items:center!important;line-height:1!important
+ }
+ html body dialog.gate66.purchase90[open] .chapter-shop90{min-height:64px;max-height:min(40dvh,360px);overflow:auto;flex:0 1 auto}
+ html body dialog.gate66.purchase90[open] .coupon95 input[type=text],
+ html body dialog.prime-modal95[open] .coupon95 input[type=text]{
+  width:100%!important;min-width:0!important;height:44px!important;min-height:44px!important;box-sizing:border-box!important;
+  flex:auto!important;border:1px solid #8887!important;border-radius:10px!important;background:transparent!important;color:inherit!important;
+  padding:10px 12px!important;font-size:14px!important;line-height:1.35!important
+ }
+ html body dialog.gate66.purchase90[open] .coupon95 button,
+ html body dialog.prime-modal95[open] .coupon95 button{
+  height:44px!important;min-height:44px!important;margin:0!important;padding:9px 16px!important;border-radius:999px!important;white-space:nowrap
+ }
+ html body dialog.welcome95[open]{border-radius:0!important;box-sizing:border-box}
+ html body dialog.welcome95[open] :is(.prime-primary95,.prime-button95),
+ html body dialog.prime-modal95[open] .prime-primary95{border-radius:999px!important;min-height:44px!important;padding:10px 18px!important}
+ @media(max-width:600px){
+  html body dialog.gate66.purchase90[open]{width:calc(100vw - 18px)!important;padding:13px 14px!important;gap:8px!important}
+  html body dialog.gate66.purchase90[open] :is(.offer86,.due66){padding:8px 10px!important}
+  html body dialog.gate66.purchase90[open] .due66{gap:5px!important}
+  html body dialog.gate66.purchase90[open] .coupon95 input[type=text],
+  html body dialog.prime-modal95[open] .coupon95 input[type=text]{font-size:16px!important;padding:9px 10px!important}
+  html body dialog.gate66.purchase90[open] .coupon95 button,
+  html body dialog.prime-modal95[open] .coupon95 button{padding:8px 13px!important}
+ }
+ @media(max-height:520px){
+  html body dialog.gate66.purchase90[open]{padding:10px 14px!important;gap:6px!important}
+  html body dialog.gate66.purchase90[open]::before{display:none!important}
+  html body dialog.gate66.purchase90[open] :is(.offer86,.due66){padding:7px 10px!important}
+  html body dialog.gate66.purchase90[open] .due66{gap:4px!important}
+  html body dialog.gate66.purchase90[open] .chapter-shop90{max-height:30dvh}
+ }
+}
+html body dialog.welcome95[open]::before{display:none!important}
+html body dialog.welcome95[open] .welcome-grid95 img{border-radius:0!important}
+html body :is(dialog.purchase90,dialog.prime-modal95) .coupon95{gap:10px!important;align-items:stretch}
+html body :is(dialog.purchase90,dialog.prime-modal95) .coupon95 small{line-height:1.35;letter-spacing:0;font-size:12px;font-weight:500}
+/* A compact label is visible on narrow screens; screen readers retain the full field name. */
+@media(max-width:360px){html body :is(dialog.purchase90,dialog.prime-modal95) .coupon95{gap:7px!important}}
