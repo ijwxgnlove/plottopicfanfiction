@@ -504,3 +504,7 @@ html.dark body #root .ptf-readme-expand77,.dark #root .ptf-readme-expand77{backg
 .sensitive-open103{position:absolute;bottom:6px;right:6px;border-radius:999px;background:#111c;color:white;font-size:11px;padding:5px 10px}
 .sensitive-flag103{display:flex;align-items:center;gap:4px;font-size:11px;flex-shrink:0}
 .sensitive-flag103 input{width:14px;height:14px}
+.moderator-image105{display:flex;flex-wrap:wrap;align-items:center;gap:5px;padding:5px 0}
+.moderator-image105 button{border:1px solid #aaa;padding:5px 9px;border-radius:999px;font-size:11px}
+.moderator-image105 span{font-size:11px}
+.news-card .post-actions103{flex-wrap:nowrap!important}
