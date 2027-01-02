@@ -59,7 +59,7 @@ html.dark:is([data-festival=blue],[data-festival=tet]) #ptf-intro .splash-logo{m
     <meta property="og:description" content="Plot “Phương pháp sinh tồn trong tiểu thuyết” của @love. Đọc giới thiệu, danh sách chương và thông tin tác phẩm trên Plot Topic Fanfiction.">
     <meta property="og:type" content="website" />
     <meta name="twitter:card" content="summary_large_image" />
-    <link rel="preconnect" href="https://ptf-ijwxgnlove-visibility.pages.dev"><link rel="modulepreload" href="/plottopicfanfiction/player-92.js?ui=9"><link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://ptf-ijwxgnlove-visibility.pages.dev"><link rel="modulepreload" href="/plottopicfanfiction/player-92.js?ui=10"><link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet" media="print" onload="this.media='all'"  />
   <link rel="manifest" href="/plottopicfanfiction/ptf.webmanifest?v=54" />
@@ -163,7 +163,7 @@ html.dark:is([data-festival=blue],[data-festival=tet]) #ptf-intro .splash-logo{m
   const check=()=>{if(!root.querySelector("#ptf-before-app")&&root.childElementCount)finish()};
   observer=new MutationObserver(check);observer.observe(root,{childList:true,subtree:true});
   watchdog=setTimeout(failed,15000);
-  import(doc.dataset.ptfPlayerSrc+"?ui=9").then(()=>{
+  import(doc.dataset.ptfPlayerSrc+"?ui=10").then(()=>{
    if(window.ptfPendingLogin83&&window.ptfReturn!==window.ptfLoginStub83&&typeof window.ptfReturn==="function"){const code=window.ptfPendingLogin83;delete window.ptfPendingLogin83;window.ptfReturn(code)}
    delete window.ptfLoginStub83;check()
   }).catch(failed);
